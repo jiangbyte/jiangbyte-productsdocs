@@ -1,9 +1,9 @@
 ---
 title: "快速开始"
-description: "环境依赖与本地启动"
+description: "环境依赖与本地四端启动"
 ---
 
-## 环境依赖
+# 环境依赖
 
 | 依赖 | 说明 |
 |------|------|
@@ -20,7 +20,7 @@ description: "环境依赖与本地启动"
 | `mysql` | 3306 | root / `infra123!`，库 `go_blog` |
 | `redis` | 6379 | 密码 `infra123!` |
 
-## 快速开始
+# 快速开始
 
 ```bash
 git clone git@github.com:jiangfolio/go-blog.git

@@ -9,6 +9,7 @@ description: "ACOJ 轻量在线评测（Online Judge）"
 
 - 仓库：<https://github.com/jiangbyte/acoj>
 - 协议：Apache-2.0
+- 默认分支：`main`（Go / go-zero）。历史 Java 线见 [`java-version`](https://github.com/jiangbyte/acoj/tree/java-version) 分支（legacy）
 
 ## 界面预览
 
@@ -36,13 +37,26 @@ description: "ACOJ 轻量在线评测（Online Judge）"
 
 ## 能力概览
 
+### 题库与提交
+
 - **题库**：分类 / 标签 / 难度筛选；Markdown / HTML 题面；样例与测例管理；支持 FPS / Hydro 等导入
 - **提交与评测**：多语言提交（C / C++ / Go）；多测点计时计内存；Pending → AC / WA / TLE / MLE / RE / CE / SE
 - **评测状态**：按题目、语言、结果筛选；查看源码与测点摘要；管理端可重测
-- **竞赛**：ACM / OI / IOI / 作业多赛制；公开或私有可见；公开报名 / 密码报名 / 邀请；组题、封榜、ACM 罚时
+
+### 竞赛
+
+- **赛制**：ACM / OI / IOI / 作业；公开或私有可见
+- **报名**：公开报名 / 密码报名 / 邀请；组题、封榜、ACM 罚时
 - **榜单**：常规赛制榜（ACM `+/用时` 与首杀底色；OI/IOI/作业分值格）；赛后 ACM **滚榜**（封榜快照 → 按 AC 时间线揭晓）
-- **竞赛沟通**：管理员发布竞赛公告（Markdown）；已报名选手提问，管理端回复，可勾选公开答疑
-- **沙箱**：对接 light-sandbox，测例落盘 `TestCaseRoot`，输出共享 `OutputRoot`
+- **沟通**：管理员发布竞赛公告（Markdown）；已报名选手提问，管理端回复，可勾选公开答疑
+
+### 判题与查重
+
+- **沙箱**：对接 [light-sandbox](https://github.com/jiangfolio/light-sandbox)，测例落盘 `TestCaseRoot`，输出共享 `OutputRoot`
+- **相似度**：可选对接 [light-similarity](https://github.com/jiangfolio/light-similarity)（管理端可触发查重）
+
+### 账号与运维
+
 - **账号**：门户 `biz_user` 自助注册；管理端 RBAC、组织、会话与审计
 - **运维**：字典 / 动态配置 / 通知公告；登录与操作日志；公开接口限流
 
