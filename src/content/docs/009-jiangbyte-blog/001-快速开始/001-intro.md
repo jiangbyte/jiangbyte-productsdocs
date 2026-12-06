@@ -29,7 +29,7 @@ flowchart TB
 
 ## 特性
 
-- **内容体系**：分类 / 标签 / 归档；项目集、软考、源码阅读等 Featured Series；Pagefind 全站搜索
+- **内容体系**：分类 / 标签 / 归档；项目、软考、源码阅读等 Featured Series；Pagefind 全站搜索
 - **Markdown 增强**：Shoka 风格容器与特效、Mermaid、KaTeX、加密块、OG / 外链预览；可选信息图（AntV Infographic）
 - **写作与落款**：公开写作室 `/editor`；文章源码以 `.md` 端点导出；复制 / 下载 / 在写作室打开；落款（执笔方式、阅读提示）可配置
 - **外观与形象**：Soft Ice 主题与本地 ACG 封面池；站点拟人 Claire（泡泡）设定页

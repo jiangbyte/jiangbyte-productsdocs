@@ -38,7 +38,6 @@ export const headerLinks: HeaderNavLink[] = [
     items: [
       { label: '狐栈记博客', href: 'https://jiangbyte.cn', external: true },
       { label: '简历', href: 'https://resume.jiangbyte.cn', external: true },
-      { label: '起始页', href: 'https://start.jiangbyte.cn', external: true },
     ],
   },
 ];
