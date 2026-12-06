@@ -2,7 +2,7 @@
 title: "go-blog"
 description: "个人博客全栈：Go（Gin + GORM）+ Vue 前台 / 管理端 / 简历站，单管理员，Docker 可部署。"
 cover: /images/covers/go-blog.jpg
-badge: "组织"
+badge: "免费"
 order: 5
 status: "开源"
 audience: "开发者"

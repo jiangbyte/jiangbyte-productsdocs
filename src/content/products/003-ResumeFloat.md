@@ -2,7 +2,7 @@
 title: "ResumeFloat"
 description: "跨平台置顶悬浮简历速拷：标签 + 一键复制，块式内容（文本 / Markdown / 富文本 / 图片），本地 SQLite。"
 cover: /images/covers/resumefloat.png
-badge: "组织"
+badge: "免费"
 order: 2
 status: "开源"
 audience: "开发者"

@@ -2,7 +2,7 @@
 title: "玄鉴"
 description: "AI 桌面运维工作台：主机、终端、SFTP、脚本笔记，内置 LangGraph Agent 可观测执行。"
 cover: /images/covers/xuanjian.png
-badge: "组织"
+badge: "免费"
 order: 4
 status: "开源"
 audience: "开发者"

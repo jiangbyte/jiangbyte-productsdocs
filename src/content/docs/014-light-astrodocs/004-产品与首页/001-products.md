@@ -29,7 +29,7 @@ description: "products 集合与 docs 产品目录保持同步"
 ## frontmatter 要点
 
 - `cover`：封面图
-- `badge`：封面右上角斜角标
+- `badge`：封面右上角斜角标（如 `免费` / `收费`）
 - `version` / `status` / `audience`：基础元信息
 - `price`：价格展示文案（如 `免费`、`¥9,999 起`）
 - `pricing`：收费方案（如 `开源免费 · 企业订阅`）

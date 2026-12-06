@@ -2,7 +2,7 @@
 title: "M3U8 Downloader"
 description: "跨平台 m3u8 多线程下载器：AES-128、自定义请求、断点续传、边下边播，ffmpeg remux 为 MP4。"
 cover: /images/covers/m3u8downloader.png
-badge: "组织"
+badge: "免费"
 order: 3
 status: "开源"
 audience: "开发者"

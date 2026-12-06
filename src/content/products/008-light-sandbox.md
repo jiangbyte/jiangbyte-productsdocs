@@ -2,7 +2,7 @@
 title: "light-sandbox"
 description: "基于 go-zero 的 Linux 代码沙箱：HTTP + gRPC、强隔离、多测点、签名鉴权。"
 cover: /images/covers/light-sandbox.png
-badge: "组织"
+badge: "免费"
 order: 7
 status: "开源"
 audience: "开发者"

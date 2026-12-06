@@ -2,7 +2,7 @@
 title: "ACOJ"
 description: "轻量在线评测：题库、沙箱判题、ACM/OI 竞赛、公告答疑与评测复盘。Go（go-zero）+ Vue。"
 cover: /images/covers/acoj.png
-badge: "个人"
+badge: "免费"
 order: 8
 status: "开源"
 audience: "开发者"
