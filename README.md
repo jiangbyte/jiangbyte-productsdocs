@@ -57,7 +57,7 @@ pnpm create astro@latest -- --template jiangfolio/light-astrodocs
 - 首页：`home/index.md` 驱动英雄区与 features；配图放同级 `assets/`
 - 搜索：Pagefind 构建期索引；顶栏 Ctrl K 检索
 - 工程：页底自动更新日期、「编辑此页」、标准错误页 404 / 403 / 5xx、MIT 开源
-- 部署：GitHub Actions（`withastro/action`）→ GitHub Pages
+- 部署：GitHub Actions → GitHub Pages（含 Mermaid 所需 Chromium）
 
 ## 技术选型
 
@@ -65,7 +65,7 @@ pnpm create astro@latest -- --template jiangfolio/light-astrodocs
 - 样式：[Tailwind CSS](https://tailwindcss.com/) v4
 - Markdown：remark-math · rehype-katex · rehype-mermaid
 - 搜索：[astro-pagefind](https://github.com/shishkin/astro-pagefind) / [Pagefind](https://pagefind.app/)
-- 发布：[withastro/action](https://github.com/withastro/action) · GitHub Pages
+- 发布：GitHub Actions（Playwright + `astro build`）· GitHub Pages
 
 ```text
 .

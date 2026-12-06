@@ -31,7 +31,7 @@ export default defineConfig({
 工作流：[`.github/workflows/deploy.yml`](https://github.com/jiangfolio/light-astrodocs/blob/main/.github/workflows/deploy.yml)
 
 - 推送 `main` 或手动 `workflow_dispatch` 触发
-- 使用官方 [`withastro/action`](https://github.com/withastro/action) 安装、构建并上传产物
+- `pnpm install` → 安装 Playwright Chromium（`rehype-mermaid` 构建渲染）→ `pnpm build` → 上传 `dist`
 - [`actions/deploy-pages`](https://github.com/actions/deploy-pages) 发布
 
 ## 仓库设置
