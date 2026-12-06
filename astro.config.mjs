@@ -44,6 +44,10 @@ function rehypePrefixBase(base) {
 export default defineConfig({
   site: SITE,
   base: BASE,
+  redirects: {
+    // Former product slug `ai-skills` → Cursor-only `.cursor` rules repo
+    '/products/ai-skills': '/products/cursor',
+  },
   devToolbar: {
     enabled: false,
   },
