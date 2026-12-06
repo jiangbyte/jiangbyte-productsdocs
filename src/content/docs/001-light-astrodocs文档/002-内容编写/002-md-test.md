@@ -52,13 +52,13 @@ export function greet(name: string) {
 
 ![子目录 demo 无点](images/demo.svg)
 
-### Typora `.assets` 资源夹
+### 同级 `assets/` 资源夹（推荐）
 
-![assets paste](./002-md-test.assets/paste.svg)
+文档与配图放在同一分组目录下，配图进 `assets/`：
 
-### 上级共享资源
+![assets paste](./assets/paste.svg)
 
-![shared asset](../../_assets/shared.svg)
+![shared asset](./assets/shared.svg)
 
 ### public 静态路径
 

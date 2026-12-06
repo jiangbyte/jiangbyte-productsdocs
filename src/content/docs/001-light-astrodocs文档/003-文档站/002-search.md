@@ -7,7 +7,7 @@ description: Pagefind 索引与顶栏搜索
 
 顶栏搜索框输入关键词后弹出命中列表（下图检索 `demo`）。索引在 `pnpm build` 后生成。
 
-![顶栏搜索 demo 的结果下拉](../_assets/feature-search.png)
+![顶栏搜索 demo 的结果下拉](./assets/feature-search.png)
 
 ## 工作方式
 

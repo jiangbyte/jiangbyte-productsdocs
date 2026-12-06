@@ -7,7 +7,7 @@ const docs = defineCollection({
   loader: glob({
     base: './src/content/docs',
     // Disk: `001-名称/` / `001-page.md` (Chinese OK). URL id: pinyin without NNN- prefix.
-    pattern: ['**/*.md', '!**/_assets/**'],
+    pattern: ['**/*.md', '!**/_assets/**', '!**/assets/**', '!**/*.assets/**'],
     generateId: ({ entry }) =>
       toPinyinPath(entry.replace(/\.[^.]+$/, '').replaceAll('\\', '/')),
   }),

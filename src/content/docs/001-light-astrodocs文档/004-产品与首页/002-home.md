@@ -7,7 +7,7 @@ description: home 集合驱动英雄区与 features
 
 首页由英雄区文案、CTA 与下方 features 图文区组成：
 
-![首页英雄区与 features](../_assets/feature-home.png)
+![首页英雄区与 features](./assets/feature-home.png)
 
 ## 配置文件
 

@@ -52,7 +52,7 @@ pnpm create astro@latest -- --template jiangfolio/light-astrodocs
 ## 开箱能力
 
 - 文档：按「产品项目 / 分组 / 页面」落盘 Markdown；产品轨 + 侧栏 + 正文 + 本页目录；单产品时自动隐藏产品轨
-- 内容：Typora 相对图片路径、`.assets` 资源夹、Mermaid、KaTeX；正文图片点击预览（缩放 / 拖拽）
+- 内容：Typora 相对图片路径、同级 `assets/` 资源夹、Mermaid、KaTeX；正文图片点击预览（缩放 / 拖拽）
 - 产品矩阵：与 docs 一级目录同步；封面、角标、价格 / 收费方案 / 协议等元信息走 frontmatter
 - 首页：`home/index.md` 驱动英雄区与 features；配图放同级 `assets/`
 - 搜索：Pagefind 构建期索引；顶栏 Ctrl K 检索
