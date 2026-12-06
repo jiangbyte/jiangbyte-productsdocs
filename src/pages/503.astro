@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ErrorPage from '../components/ErrorPage.astro';
+
+Astro.response.status = 503;
+---
+
+<BaseLayout title="服务暂不可用" description="站点正在维护或暂时过载。" activeNav="home">
+  <ErrorPage
+    code={503}
+    title="服务暂不可用"
+    description="站点正在维护或暂时过载，请稍后再试。紧急事务请联系运维或文档负责人。"
+    actions={[
+      { label: '返回首页', href: '/', variant: 'primary' },
+      { label: '稍后重试', href: '/', variant: 'secondary' },
+    ]}
+  />
+</BaseLayout>

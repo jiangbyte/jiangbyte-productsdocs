@@ -1,0 +1,34 @@
+---
+import Icon from './icons/Icon.astro';
+import type { HeaderIconLink } from '../data/site';
+
+interface Props {
+  links: HeaderIconLink[];
+  class?: string;
+}
+
+const { links, class: className = '' } = Astro.props;
+---
+
+<div class:list={['header-icon-links', className]} data-pagefind-ignore>
+  {
+    links.map((link) =>
+      link.external ? (
+        <a
+          class="header-icon-btn"
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={link.label}
+          title={link.label}
+        >
+          <Icon name={link.icon} size={20} />
+        </a>
+      ) : (
+        <a class="header-icon-btn" href={link.href} aria-label={link.label} title={link.label}>
+          <Icon name={link.icon} size={20} />
+        </a>
+      ),
+    )
+  }
+</div>

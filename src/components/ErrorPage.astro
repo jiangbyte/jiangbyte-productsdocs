@@ -1,0 +1,45 @@
+---
+interface Action {
+  label: string;
+  href: string;
+  variant?: 'primary' | 'secondary';
+}
+
+interface Props {
+  code: number | string;
+  title: string;
+  description: string;
+  actions?: Action[];
+}
+
+const {
+  code,
+  title,
+  description,
+  actions = [
+    { label: '返回首页', href: '/', variant: 'primary' },
+    { label: '查看文档', href: '/docs', variant: 'secondary' },
+  ],
+} = Astro.props;
+---
+
+<section class="error-page" aria-labelledby="error-title">
+  <p class="error-code" aria-hidden="true">{code}</p>
+  <h1 id="error-title" class="error-title">{title}</h1>
+  <p class="error-desc">{description}</p>
+  <div class="error-actions">
+    {
+      actions.map((action) => (
+        <a
+          href={action.href}
+          class:list={[
+            'error-action',
+            action.variant === 'secondary' ? 'is-secondary' : 'is-primary',
+          ]}
+        >
+          {action.label}
+        </a>
+      ))
+    }
+  </div>
+</section>

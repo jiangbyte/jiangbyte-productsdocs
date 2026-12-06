@@ -1,0 +1,9 @@
+---
+import { getDefaultDocPath } from '../../lib/docs';
+
+const defaultDoc = await getDefaultDocPath();
+if (!defaultDoc) {
+  throw new Error('No docs found under src/content/docs/{product}/{group}/*.md');
+}
+return Astro.redirect(encodeURI(`/docs/${defaultDoc}`));
+---

@@ -1,0 +1,88 @@
+---
+import {
+  AllApplication,
+  BookOpen,
+  Close,
+  FileText,
+  FolderOpen,
+  Github,
+  HamburgerButton,
+  Home,
+  LinkOut,
+  LinkTwo,
+  List,
+  Right,
+  Search,
+  TagOne,
+  ToTop,
+} from '@icon-park/svg';
+
+type IconName =
+  | 'menu'
+  | 'close'
+  | 'home'
+  | 'docs'
+  | 'products'
+  | 'link'
+  | 'version'
+  | 'folder'
+  | 'file'
+  | 'external'
+  | 'chevron'
+  | 'search'
+  | 'github'
+  | 'list'
+  | 'to-top';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 16, class: className = '' } = Astro.props;
+
+const iconMap = {
+  menu: HamburgerButton,
+  close: Close,
+  home: Home,
+  docs: BookOpen,
+  products: AllApplication,
+  link: LinkTwo,
+  version: TagOne,
+  folder: FolderOpen,
+  file: FileText,
+  external: LinkOut,
+  chevron: Right,
+  search: Search,
+  github: Github,
+  list: List,
+  'to-top': ToTop,
+} as const;
+
+const raw = iconMap[name]({
+  theme: 'outline',
+  size,
+  fill: 'currentColor',
+  strokeWidth: 3,
+  strokeLinecap: 'square',
+  strokeLinejoin: 'miter',
+});
+
+const svg = raw.replace(/^<\?xml[^>]*>/, '').replace('<svg ', `<svg class="menu-icon ${className}" `);
+---
+
+<span class="menu-icon-wrap" set:html={svg} />
+
+<style>
+  .menu-icon-wrap {
+    display: inline-flex;
+    flex-shrink: 0;
+    line-height: 0;
+  }
+
+  .menu-icon-wrap :global(svg.menu-icon) {
+    display: block;
+    flex-shrink: 0;
+  }
+</style>

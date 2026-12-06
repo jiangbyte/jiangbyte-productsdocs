@@ -1,0 +1,47 @@
+---
+---
+
+<script>
+  function enhanceCodeBlocks() {
+    const blocks = document.querySelectorAll<HTMLPreElement>('.prose-docs pre');
+
+    for (const pre of blocks) {
+      if (pre.closest('.code-block')) continue;
+      if (pre.querySelector('.mermaid') || pre.dataset.language === 'mermaid') continue;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block';
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'code-copy-btn';
+      button.setAttribute('aria-label', '复制代码');
+      button.textContent = '复制';
+
+      pre.parentNode?.insertBefore(wrapper, pre);
+      wrapper.appendChild(button);
+      wrapper.appendChild(pre);
+
+      button.addEventListener('click', async () => {
+        const text = pre.innerText.replace(/\n$/, '');
+        try {
+          await navigator.clipboard.writeText(text);
+          button.textContent = '已复制';
+          button.classList.add('is-copied');
+          window.setTimeout(() => {
+            button.textContent = '复制';
+            button.classList.remove('is-copied');
+          }, 1600);
+        } catch {
+          button.textContent = '失败';
+          window.setTimeout(() => {
+            button.textContent = '复制';
+          }, 1600);
+        }
+      });
+    }
+  }
+
+  enhanceCodeBlocks();
+  document.addEventListener('astro:page-load', enhanceCodeBlocks);
+</script>

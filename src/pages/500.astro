@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ErrorPage from '../components/ErrorPage.astro';
+
+interface Props {
+  error?: unknown;
+}
+
+const { error } = Astro.props;
+const detail =
+  import.meta.env.DEV && error instanceof Error
+    ? error.message
+    : '服务暂时出现异常，请稍后重试。若问题持续，请联系站点维护人员。';
+
+Astro.response.status = 500;
+---
+
+<BaseLayout title="服务器错误" description="服务暂时不可用，请稍后重试。" activeNav="home">
+  <ErrorPage
+    code={500}
+    title="服务器错误"
+    description={detail}
+    actions={[
+      { label: '返回首页', href: '/', variant: 'primary' },
+      { label: '查看文档', href: '/docs', variant: 'secondary' },
+    ]}
+  />
+</BaseLayout>

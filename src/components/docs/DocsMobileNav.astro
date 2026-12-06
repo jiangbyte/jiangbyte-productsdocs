@@ -1,0 +1,58 @@
+---
+import Icon from '../icons/Icon.astro';
+import type { DocsProductTree } from '../../lib/docs';
+
+interface Props {
+  productTrees: DocsProductTree[];
+  activeProduct: string;
+  activeSlug: string;
+}
+
+const { productTrees, activeProduct, activeSlug } = Astro.props;
+const singleProduct = productTrees.length === 1;
+---
+
+{
+  singleProduct ? (
+    <div class="mobile-tree-children">
+      {productTrees[0].groups.flatMap((group) => group.items).map((item) => (
+        <a
+          href={encodeURI(`/docs/${item.slug}`)}
+          class:list={['mobile-tree-link', activeSlug === item.slug && 'is-active']}
+          data-mobile-menu-close
+        >
+          <Icon name="file" size={15} />
+          <span class="mobile-tree-label">{item.title}</span>
+        </a>
+      ))}
+    </div>
+  ) : (
+    productTrees.map((product) => {
+      const pages = product.groups.flatMap((group) => group.items);
+      const isOpen =
+        product.id === activeProduct || pages.some((item) => item.slug === activeSlug);
+
+      return (
+        <details class="mobile-tree-branch" open={isOpen}>
+          <summary class="mobile-tree-summary">
+            <Icon name="products" size={15} />
+            <span class="mobile-tree-label">{product.label}</span>
+            <Icon name="chevron" size={14} class="mobile-tree-chevron" />
+          </summary>
+          <div class="mobile-tree-children">
+            {pages.map((item) => (
+              <a
+                href={encodeURI(`/docs/${item.slug}`)}
+                class:list={['mobile-tree-link', activeSlug === item.slug && 'is-active']}
+                data-mobile-menu-close
+              >
+                <Icon name="file" size={15} />
+                <span class="mobile-tree-label">{item.title}</span>
+              </a>
+            ))}
+          </div>
+        </details>
+      );
+    })
+  )
+}

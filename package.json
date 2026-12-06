@@ -1,0 +1,36 @@
+{
+  "name": "light-astrodocs",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Astro documentation site (light-astrodocs)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "keywords": ["astro", "docs", "documentation", "markdown", "pagefind"],
+  "author": "LIGHT",
+  "license": "MIT",
+  "packageManager": "pnpm@10.28.2",
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/vue": "^7.1.6",
+    "@icon-park/svg": "^1.4.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "antdv-next": "^1.8.4",
+    "astro": "^7.4.14",
+    "astro-pagefind": "^2.0.1",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "rehype-mermaid": "^3.0.0",
+    "remark-math": "^6.0.0",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2"
+  }
+}

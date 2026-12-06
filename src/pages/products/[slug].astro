@@ -1,0 +1,138 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocsAnchor from '../../components/docs/DocsAnchor.astro';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  return products.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const {
+  title,
+  description,
+  cover,
+  badge,
+  actions,
+  version,
+  status,
+  audience,
+  price,
+  pricing,
+  license,
+  licenseUrl,
+  meta,
+} = entry.data;
+
+type InfoRow = {
+  label: string;
+  value: string;
+  href?: string;
+  external?: boolean;
+};
+
+const infoRows: InfoRow[] = [
+  version ? { label: '版本', value: version } : null,
+  status ? { label: '状态', value: status } : null,
+  audience ? { label: '受众', value: audience } : null,
+  price ? { label: '价格', value: price } : null,
+  pricing ? { label: '收费方案', value: pricing } : null,
+  license
+    ? {
+        label: '协议',
+        value: license,
+        href: licenseUrl,
+        external: Boolean(licenseUrl?.startsWith('http')),
+      }
+    : null,
+  ...meta,
+].filter((row): row is InfoRow => Boolean(row));
+
+const hasToc = headings.some((item) => item.depth >= 2 && item.depth <= 3);
+---
+
+<BaseLayout title={title} description={description} activeNav="products">
+  <main class="product-detail">
+    <div class="product-detail-inner">
+      <a class="product-back" href="/products">← 全部产品</a>
+
+      <div class:list={['product-detail-layout', hasToc && 'has-toc']}>
+        <article class="prose-docs product-detail-body">
+          <Content />
+        </article>
+
+        {hasToc ? <DocsAnchor headings={headings} class="product-docs-anchor" /> : null}
+
+        <aside class="product-aside" data-pagefind-ignore>
+          <div class="product-info-card">
+            <div class="product-info-cover">
+              <img src={cover} alt="" width="720" height="405" decoding="async" />
+              {badge ? <span class="product-ribbon">{badge}</span> : null}
+            </div>
+            <div class="product-info-body">
+              <h1 class="product-detail-title">{title}</h1>
+              <p class="product-detail-summary">{description}</p>
+
+              {
+                infoRows.length > 0 ? (
+                  <dl class="product-info-list">
+                    {infoRows.map((row) => (
+                      <div class="product-info-row">
+                        <dt>{row.label}</dt>
+                        <dd>
+                          {row.href ? (
+                            <a
+                              href={row.href}
+                              class="product-info-link"
+                              target={row.external ? '_blank' : undefined}
+                              rel={row.external ? 'noopener noreferrer' : undefined}
+                            >
+                              {row.value}
+                            </a>
+                          ) : (
+                            row.value
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null
+              }
+
+              {
+                actions.length > 0 ? (
+                  <div class="product-info-actions">
+                    {actions.map((action) =>
+                      action.external ? (
+                        <a
+                          class={`product-action product-action-${action.variant}`}
+                          href={action.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {action.label}
+                        </a>
+                      ) : (
+                        <a
+                          class={`product-action product-action-${action.variant}`}
+                          href={action.href}
+                        >
+                          {action.label}
+                        </a>
+                      ),
+                    )}
+                  </div>
+                ) : null
+              }
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ErrorPage from '../components/ErrorPage.astro';
+
+Astro.response.status = 502;
+---
+
+<BaseLayout title="网关错误" description="上游服务响应异常。" activeNav="home">
+  <ErrorPage
+    code={502}
+    title="网关错误"
+    description="网关未能从上游服务获得有效响应。请稍后刷新，或检查反向代理与上游服务状态。"
+    actions={[
+      { label: '返回首页', href: '/', variant: 'primary' },
+      { label: '查看文档', href: '/docs', variant: 'secondary' },
+    ]}
+  />
+</BaseLayout>
