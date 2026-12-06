@@ -1,15 +1,26 @@
 ---
-title: "本地启动"
-description: "go-blog 本地依赖与 make 启动"
+title: "快速开始"
+description: "环境依赖与本地启动"
 ---
-
-# 本地启动
 
 ## 环境依赖
 
-需要 Go、Node（pnpm）、MySQL、Redis。按需准备七牛 Kodo（或改存储引擎）。
+| 依赖 | 说明 |
+|------|------|
+| Go 1.22+ | 后端 |
+| Node 20+ / pnpm | 前端 monorepo |
+| Docker | 本机 MySQL、Redis（本仓库**不**自起这两个容器） |
+| 七牛（可选） | 对象存储；也可改回 MinIO（见 `.env.example`） |
+| Chromium（可选） | 简历 PDF；Docker API 镜像已内置 |
 
-## 安装与启动
+默认约定本机已有：
+
+| 容器 | 端口 | 示例凭证 |
+|------|------|----------|
+| `mysql` | 3306 | root / `infra123!`，库 `go_blog` |
+| `redis` | 6379 | 密码 `infra123!` |
+
+## 快速开始
 
 ```bash
 git clone git@github.com:jiangfolio/go-blog.git
@@ -32,4 +43,4 @@ make dev          # api + blog + admin + resume
 | Resume | http://127.0.0.1:5175 |
 | API | http://127.0.0.1:8000/health |
 
-也可拆开跑：`make api` / `make blog` / `make admin` / `make resume`。
+也可：`make api` / `make blog` / `make admin` / `make resume`。

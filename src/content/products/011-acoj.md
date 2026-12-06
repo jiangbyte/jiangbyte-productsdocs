@@ -1,6 +1,6 @@
 ---
 title: "ACOJ"
-description: "在线评测平台：题库、提交、多执行机调度与双端门户"
+description: "轻量在线评测：题库管理、沙箱判题、竞赛赛制与评测复盘。"
 cover: https://picsum.photos/seed/acoj/960/540
 badge: "个人"
 order: 11
@@ -29,7 +29,7 @@ actions:
 
 ## 概述
 
-在线评测平台：题库、提交、多执行机调度与双端门户
+轻量在线评测（Online Judge）：题库管理 · 在线提交 · 沙箱判题 · 竞赛赛制 · 公告答疑 · 评测复盘。Go（go-zero）+ Vue 管理端 / 门户端。
 
 - 文档：[快速开始](/docs/acoj/快速开始/intro)
 - 仓库：<https://github.com/jiangbyte/acoj>

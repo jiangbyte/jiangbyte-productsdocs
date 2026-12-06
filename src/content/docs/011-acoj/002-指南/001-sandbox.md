@@ -1,6 +1,6 @@
 ---
 title: "测例与沙箱"
-description: "ACOJ 与 light-sandbox 的测例约定"
+description: "测例落盘与 light-sandbox 约定"
 ---
 
 # 测例与沙箱约定
@@ -10,4 +10,4 @@ description: "ACOJ 与 light-sandbox 的测例约定"
 - 判题请求传 `test_case_dir: "p/{id}"`；多测结果读共享 `OutputRoot/{output_dir}/cases.jsonl` + `*.stdout`
 - 单机默认共享 `./data/acoj/cases` 与 `./data/acoj/outputs`（system/portal yaml 与 `make run-sandbox` 一致）
 
-沙箱实现细节见本站 [light-sandbox](/docs/light-sandbox/快速开始/intro) 文档。
+沙箱服务对接 [light-sandbox](https://github.com/jiangfolio/light-sandbox)：测例落盘 `TestCaseRoot`，输出共享 `OutputRoot`。

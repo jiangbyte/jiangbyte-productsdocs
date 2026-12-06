@@ -1,11 +1,11 @@
 ---
 title: "配置说明"
-description: "go-blog 环境变量与常用配置"
+description: "环境变量配置"
 ---
 
 # 配置说明
 
-根目录 [`.env.example`](https://github.com/jiangfolio/go-blog/blob/main/.env.example) → 复制为 `.env`。常用项：
+根目录 [`.env.example`](https://github.com/jiangfolio/go-blog/blob/main/env.example) → 复制为 `.env`。常用项：
 
 | 变量 | 作用 |
 |------|------|

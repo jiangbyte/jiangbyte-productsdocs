@@ -1,6 +1,6 @@
 ---
 title: "目录结构"
-description: "go-blog 仓库目录说明"
+description: "go-blog 仓库目录"
 ---
 
 # 目录结构
@@ -10,7 +10,7 @@ cmd/server/          API 入口
 cmd/jb-md/           Markdown 上传 CLI
 internal/            config / auth / blog / resume / file / storage …
 docs/sql/            MySQL schema + seed
-docs/seed/           Markdown 种子资源
+docs/seed/           Markdown 厨房水槽正文等种子资源
 docs/screenshots/    README 截图
 deploy/              Docker Compose、Caddy、镜像构建
 web/apps/blog/       前台（:5173）
