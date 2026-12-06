@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DocsAnchor from '../../components/docs/DocsAnchor.astro';
+import { withBase } from '../../lib/base';
 
 export async function getStaticPaths() {
   const products = await getCollection('products');
@@ -59,7 +60,7 @@ const hasToc = headings.some((item) => item.depth >= 2 && item.depth <= 3);
 <BaseLayout title={title} description={description} activeNav="products">
   <main class="product-detail">
     <div class="product-detail-inner">
-      <a class="product-back" href="/products">← 全部产品</a>
+      <a class="product-back" href={withBase('/products')}>← 全部产品</a>
 
       <div class:list={['product-detail-layout', hasToc && 'has-toc']}>
         <article class="prose-docs product-detail-body">
@@ -87,7 +88,7 @@ const hasToc = headings.some((item) => item.depth >= 2 && item.depth <= 3);
                         <dd>
                           {row.href ? (
                             <a
-                              href={row.href}
+                              href={withBase(row.href)}
                               class="product-info-link"
                               target={row.external ? '_blank' : undefined}
                               rel={row.external ? 'noopener noreferrer' : undefined}
@@ -120,7 +121,7 @@ const hasToc = headings.some((item) => item.depth >= 2 && item.depth <= 3);
                       ) : (
                         <a
                           class={`product-action product-action-${action.variant}`}
-                          href={action.href}
+                          href={withBase(action.href)}
                         >
                           {action.label}
                         </a>

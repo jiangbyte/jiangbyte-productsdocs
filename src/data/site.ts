@@ -37,6 +37,8 @@ export const headerLinks: HeaderNavLink[] = [
     label: '链接',
     items: [
       { label: '项目简介', href: '/docs/light-astrodocs文档/快速开始/intro' },
+      { label: '用作模板', href: '/docs/light-astrodocs文档/快速开始/template' },
+      { label: 'GitHub Pages', href: '/docs/light-astrodocs文档/文档站/deploy' },
       { label: '开源协议 (MIT)', href: '/docs/light-astrodocs文档/快速开始/license' },
       { label: 'Markdown 测试页', href: '/docs/light-astrodocs文档/内容编写/md-test' },
       { label: 'Demo 产品文档', href: '/docs/demo文档/快速开始/intro' },

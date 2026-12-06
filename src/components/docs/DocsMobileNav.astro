@@ -1,6 +1,7 @@
 ---
 import Icon from '../icons/Icon.astro';
 import type { DocsProductTree } from '../../lib/docs';
+import { withBase } from '../../lib/base';
 
 interface Props {
   productTrees: DocsProductTree[];
@@ -17,7 +18,7 @@ const singleProduct = productTrees.length === 1;
     <div class="mobile-tree-children">
       {productTrees[0].groups.flatMap((group) => group.items).map((item) => (
         <a
-          href={encodeURI(`/docs/${item.slug}`)}
+          href={encodeURI(withBase(`/docs/${item.slug}`))}
           class:list={['mobile-tree-link', activeSlug === item.slug && 'is-active']}
           data-mobile-menu-close
         >
@@ -42,7 +43,7 @@ const singleProduct = productTrees.length === 1;
           <div class="mobile-tree-children">
             {pages.map((item) => (
               <a
-                href={encodeURI(`/docs/${item.slug}`)}
+                href={encodeURI(withBase(`/docs/${item.slug}`))}
                 class:list={['mobile-tree-link', activeSlug === item.slug && 'is-active']}
                 data-mobile-menu-close
               >

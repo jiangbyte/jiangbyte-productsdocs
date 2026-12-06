@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/base';
 
 const products = (await getCollection('products')).sort(
   (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'zh-CN'),
@@ -15,7 +16,7 @@ const products = (await getCollection('products')).sort(
     <div class="product-grid">
       {
         products.map((product) => (
-          <a class="product-card" href={`/products/${product.id}`}>
+          <a class="product-card" href={withBase(`/products/${product.id}`)}>
             <div class="product-card-cover">
               <img
                 src={product.data.cover}

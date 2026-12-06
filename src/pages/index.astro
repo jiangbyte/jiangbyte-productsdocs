@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/icons/Icon.astro';
 import { site } from '../data/site';
+import { withBase } from '../lib/base';
 
 const [home] = await getCollection('home');
 if (!home) {
@@ -41,7 +42,7 @@ const hasBody = Boolean(home.body?.trim());
                         <span>{action.label}</span>
                       </a>
                     ) : (
-                      <a class="home-social-link" href={action.href}>
+                      <a class="home-social-link" href={withBase(action.href)}>
                         {action.icon ? <Icon name={action.icon} size={18} /> : null}
                         <span>{action.label}</span>
                       </a>
@@ -60,7 +61,7 @@ const hasBody = Boolean(home.body?.trim());
                     {action.label}
                   </a>
                 ) : (
-                  <a class={`home-cta home-cta-${action.variant}`} href={action.href}>
+                  <a class={`home-cta home-cta-${action.variant}`} href={withBase(action.href)}>
                     {action.label}
                   </a>
                 ),

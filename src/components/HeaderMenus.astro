@@ -1,6 +1,7 @@
 ---
 import Icon from './icons/Icon.astro';
 import type { HeaderNavLink } from '../data/site';
+import { withBase } from '../lib/base';
 
 interface Props {
   menus: Array<HeaderNavLink & { items: NonNullable<HeaderNavLink['items']> }>;
@@ -34,7 +35,7 @@ const { menus, activeKey, class: className = '' } = Astro.props;
                 {item.label}
               </a>
             ) : (
-              <a class="header-menu-item" href={item.href} role="menuitem">
+              <a class="header-menu-item" href={withBase(item.href)} role="menuitem">
                 {item.label}
               </a>
             ),

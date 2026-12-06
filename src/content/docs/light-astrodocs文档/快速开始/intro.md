@@ -34,5 +34,7 @@ order: 1
 
 - 了解 [目录结构](/docs/light-astrodocs文档/快速开始/structure)
 - 阅读 [开源协议](/docs/light-astrodocs文档/快速开始/license)
+- 用本仓库 [作为 Astro 模板](/docs/light-astrodocs文档/快速开始/template)
+- 配置 [GitHub Pages 部署](/docs/light-astrodocs文档/文档站/deploy)
 - 阅读 [内容集合说明](/docs/light-astrodocs文档/内容编写/collections)
 - 打开 [Markdown 测试页](/docs/light-astrodocs文档/内容编写/md-test) 验收渲染

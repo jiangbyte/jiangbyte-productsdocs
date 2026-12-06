@@ -1,5 +1,6 @@
 ---
 import type { DocsProduct } from '../../lib/docs';
+import { withBase } from '../../lib/base';
 
 interface Props {
   products: DocsProduct[];
@@ -19,7 +20,7 @@ const showRail = products.length > 1;
       <nav class="docs-rail-nav py-3" aria-label="产品文档">
         {products.map((product) => (
           <a
-            href={encodeURI(`/docs/${product.defaultDoc}`)}
+            href={encodeURI(withBase(`/docs/${product.defaultDoc}`))}
             class:list={['docs-rail-link', activeProduct === product.id && 'is-active']}
           >
             {product.label}

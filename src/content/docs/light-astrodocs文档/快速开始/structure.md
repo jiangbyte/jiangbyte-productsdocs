@@ -13,6 +13,7 @@ order: 2
 | `src/content/home/` | 首页文案与 features |
 | `src/data/site.ts` | 站点名、导航、footer、编辑仓库 |
 | `LICENSE` | MIT 开源协议全文 |
+| `.github/workflows/deploy.yml` | GitHub Pages 自动部署 |
 
 ## 文档路径约定
 

@@ -9,9 +9,17 @@
     "preview": "astro preview",
     "astro": "astro"
   },
-  "keywords": ["astro", "docs", "documentation", "markdown", "pagefind"],
+  "keywords": ["astro", "astro-template", "docs", "documentation", "markdown", "pagefind"],
   "author": "LIGHT",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jiangfolio/light-astrodocs.git"
+  },
+  "homepage": "https://jiangfolio.github.io/light-astrodocs/",
+  "bugs": {
+    "url": "https://github.com/jiangfolio/light-astrodocs/issues"
+  },
   "packageManager": "pnpm@10.28.2",
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",

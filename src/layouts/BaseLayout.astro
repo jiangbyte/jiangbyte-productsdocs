@@ -7,6 +7,7 @@ import MobileMenu from '../components/MobileMenu.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ImagePreview from '../components/ImagePreview.astro';
 import { headerIconLinks, headerLinks, site } from '../data/site';
+import { withBase } from '../lib/base';
 import '../styles/global.css';
 
 interface Props {
@@ -58,7 +59,7 @@ const navDropdowns = headerLinks.filter(
           <slot name="mobile-docs" slot="docs" />
         </MobileMenu>
 
-        <a href="/" class="flex shrink-0 items-center gap-2 font-semibold text-[#1677ff]">
+        <a href={withBase('/')} class="flex shrink-0 items-center gap-2 font-semibold text-[#1677ff]">
           <span
             class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#1677ff] text-sm leading-none text-white"
           >
@@ -71,7 +72,7 @@ const navDropdowns = headerLinks.filter(
           {
             navLinks.map((link) => (
               <a
-                href={link.href}
+                href={withBase(link.href!)}
                 class:list={['site-nav-link', activeNav === link.key && 'is-active']}
               >
                 {link.label}

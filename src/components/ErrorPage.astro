@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/base';
+
 interface Action {
   label: string;
   href: string;
@@ -31,7 +33,7 @@ const {
     {
       actions.map((action) => (
         <a
-          href={action.href}
+          href={withBase(action.href)}
           class:list={[
             'error-action',
             action.variant === 'secondary' ? 'is-secondary' : 'is-primary',

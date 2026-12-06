@@ -15,3 +15,5 @@ order: 3
 - 标准错误页：404 / 403 / 500 / 502 / 503
 - 开源协议：MIT（见仓库 `LICENSE` 与文档「开源协议」）
 - 正文图片点击预览（缩放 / 拖拽 / 多图切换）
+- 可作为 `create astro --template jiangfolio/light-astrodocs` 模板
+- GitHub Actions → GitHub Pages（`withastro/action`）

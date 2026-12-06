@@ -7,7 +7,37 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import rehypeMermaid from 'rehype-mermaid';
 
+/** GitHub Pages project site: https://jiangfolio.github.io/light-astrodocs/ */
+const SITE = 'https://jiangfolio.github.io';
+const BASE = '/light-astrodocs';
+
+/** Prefix root-absolute href/src in Markdown for `base`. */
+function rehypePrefixBase(base) {
+  const prefix = base.replace(/\/$/, '');
+  const rewrite = (url) => {
+    if (typeof url !== 'string' || !url.startsWith('/') || url.startsWith('//')) return url;
+    if (!prefix) return url;
+    if (url === prefix || url.startsWith(`${prefix}/`)) return url;
+    return `${prefix}${url}`;
+  };
+  const walk = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (node.type === 'element' && node.properties) {
+      if (node.tagName === 'a' && node.properties.href) {
+        node.properties.href = rewrite(node.properties.href);
+      }
+      if (node.tagName === 'img' && node.properties.src) {
+        node.properties.src = rewrite(node.properties.src);
+      }
+    }
+    for (const child of node.children ?? []) walk(child);
+  };
+  return () => (tree) => walk(tree);
+}
+
 export default defineConfig({
+  site: SITE,
+  base: BASE,
   devToolbar: {
     enabled: false,
   },
@@ -30,6 +60,7 @@ export default defineConfig({
       rehypePlugins: [
         rehypeKatex,
         [rehypeMermaid, { strategy: 'img-svg' }],
+        rehypePrefixBase(BASE),
       ],
     }),
   },

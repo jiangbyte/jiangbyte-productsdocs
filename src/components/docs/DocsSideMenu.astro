@@ -1,5 +1,6 @@
 ---
 import type { DocsNavGroup } from '../../lib/docs';
+import { withBase } from '../../lib/base';
 
 interface Props {
   groups: DocsNavGroup[];
@@ -20,7 +21,7 @@ const { groups, activeSlug } = Astro.props;
           <div class="docs-nav-group-title">{group.title}</div>
           {group.items.map((item) => (
             <a
-              href={encodeURI(`/docs/${item.slug}`)}
+              href={encodeURI(withBase(`/docs/${item.slug}`))}
               class:list={['docs-nav-link', activeSlug === item.slug && 'is-active']}
             >
               {item.title}
