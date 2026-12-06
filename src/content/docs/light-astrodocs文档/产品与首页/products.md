@@ -1,7 +1,7 @@
 ---
 title: 产品矩阵
 description: products 集合与 docs 产品目录保持同步
-order: 1
+order: 30
 ---
 
 ## 列表页

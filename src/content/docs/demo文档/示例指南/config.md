@@ -1,7 +1,7 @@
 ---
 title: 配置说明
 description: Demo 产品的示例配置项
-order: 1
+order: 10
 ---
 
 ## 配置文件

@@ -1,7 +1,7 @@
 ---
 title: Markdown 测试
 description: 验证基础语法、Typora 图片路径、Mermaid 与 KaTeX
-order: 10
+order: 11
 ---
 
 本文用于验收 light-astrodocs 的 Markdown 渲染。搜索探针词：**LightMarkdownProbe**。

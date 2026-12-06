@@ -1,7 +1,7 @@
 ---
 title: 部署到 GitHub Pages
 description: GitHub Actions 自动构建与 Pages 发布
-order: 4
+order: 23
 ---
 
 ## 在线地址

@@ -1,7 +1,7 @@
 ---
 title: 错误页
 description: 404 / 403 / 5xx 统一错误页与托管对接
-order: 3
+order: 22
 ---
 
 ## 内置页面

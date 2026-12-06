@@ -66,21 +66,29 @@ export async function buildDocsProducts(docs: DocEntry[]): Promise<DocsProduct[]
     byProduct.set(parsed.product, list);
   }
 
+  /** Prefer `products` collection order when the ids match docs folders. */
+  const productEntries = await getCollection('products');
+  const orderById = new Map(productEntries.map((p) => [p.id, p.data.order]));
+
   const products: DocsProduct[] = [];
-  for (const [id, productDocs] of byProduct) {
-    const sortedDocs = [...productDocs].sort((a, b) => a.data.order - b.data.order);
-    const defaultDoc = sortedDocs[0]?.id;
+  for (const [id] of byProduct) {
+    const groups = buildNavGroups(docs, id);
+    const defaultDoc =
+      groups.flatMap((g) => g.items).find((item) => item.slug.endsWith('/intro'))?.slug ??
+      groups[0]?.items[0]?.slug;
     if (!defaultDoc) continue;
 
     products.push({
       id,
       label: id, // display name = product directory name
-      order: 0,
+      order: orderById.get(id) ?? Number.MAX_SAFE_INTEGER,
       defaultDoc,
     });
   }
 
-  return products.sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'));
+  return products.sort(
+    (a, b) => a.order - b.order || a.label.localeCompare(b.label, 'zh-CN'),
+  );
 }
 
 export function buildNavGroups(docs: DocEntry[], productId: string): DocsNavGroup[] {
@@ -131,10 +139,18 @@ export function getDocProductId(doc: DocEntry) {
 
 /** Fallback when content collection is temporarily empty (e.g. mid-sync in dev). */
 async function findDefaultDocFromFilesystem() {
+  const productEntries = await getCollection('products').catch(() => []);
+  const orderById = new Map(productEntries.map((p) => [p.id, p.data.order]));
+
   const products = await readdir(DOCS_ROOT, { withFileTypes: true });
   const productDirs = products
     .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
-    .sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+    .sort(
+      (a, b) =>
+        (orderById.get(a.name) ?? Number.MAX_SAFE_INTEGER) -
+          (orderById.get(b.name) ?? Number.MAX_SAFE_INTEGER) ||
+        a.name.localeCompare(b.name, 'zh-CN'),
+    );
 
   for (const product of productDirs) {
     const groups = await readdir(path.join(DOCS_ROOT, product.name), { withFileTypes: true });

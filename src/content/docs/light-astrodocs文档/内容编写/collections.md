@@ -1,7 +1,7 @@
 ---
 title: 内容集合
 description: docs / products / home 三个集合怎么写
-order: 1
+order: 10
 ---
 
 ## 本地写作

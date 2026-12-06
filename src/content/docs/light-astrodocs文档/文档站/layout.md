@@ -1,7 +1,7 @@
 ---
 title: 文档布局
 description: 产品轨、侧栏、正文与本页目录
-order: 1
+order: 20
 ---
 
 ## 效果预览
