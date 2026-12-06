@@ -1,52 +1,31 @@
 ---
-title: "light-sandbox"
-description: "Linux 隔离执行 HTTP 服务：编译、限资源运行与多测例"
+title: "项目简介"
+description: "light-sandbox Linux 代码沙箱概览"
 ---
 
-> 原名 SparkSandbox，现仓库为 [jiangfolio/light-sandbox](https://github.com/jiangfolio/light-sandbox)。
+# light-sandbox
+
+基于 go-zero 的 Linux 代码沙箱：HTTP + gRPC 单二进制，面向 OJ / LLM 执行场景。
 
 - 仓库：<https://github.com/jiangfolio/light-sandbox>
-
-**SparkSandbox** 是 Linux 上的**隔离执行 HTTP 服务**，不是对外 SDK。任意语言发 HTTP 完成编译与运行，HMAC 验签由调用方实现。响应含 stdout、stderr、资源用量与执行状态；支持多测例、checker、interactive pipeline、文件仓与 SSE。仓内 Python 仅供本仓测试。当前版本 `0.1.1`，MIT。
-
-OJ、在线 IDE、作业评测把「跑用户代码」交给本服务；AC / WA 留在业务侧。[ACOJ](https://github.com/jiangbyte/acoj) 判题执行即对接此服务。
-
-```mermaid
-flowchart TB
-  client["OJ / IDE / 作业系统"]
-  http["HTTP + HMAC"]
-  orch["FastAPI 编排"]
-  engine["C++20 sparksandbox"]
-  iso["namespace / cgroup / seccomp"]
-  client --> http --> orch --> engine --> iso
-```
+- 协议：Apache-2.0
+- 说明：`main` 为 Go 重写版；旧版 Python+C++ 在 [`py-version`](https://github.com/jiangfolio/light-sandbox/tree/py-version) 分支
 
 ## 特性
 
-- **双层实现**：引擎负责隔离与状态分类；编排负责语言表、worker 池、CompileCache、FileStore、多测例并行
-- **执行状态**：`succeeded`、`compile_failed`、`runtime_error`、`time_limit_exceeded`、`memory_limit_exceeded`、`output_limit_exceeded`、`security_violation`、`internal_error`；`stage` 区分 compile / run
-- **语言表**：默认 C11、C++17、Python 3、Java 17、Go、Node.js；镜像另开 Rust 与 SQLite；YAML 可声明 SQL 客户端语言
-- **评测形态**：多测例、checker、interactive、文件仓、SSE
-- **容器**：toolchain base 与 server 分层；`--privileged --cgroupns=host`
+| 能力 | 说明 |
+| --- | --- |
+| 强隔离 | user / mount / pid / ipc / uts / net namespace + cgroup + rlimit + seccomp |
+| 双协议 | HTTP `/api/v1/*` + gRPC `sandbox.Sandbox`，同一引擎 |
+| 同步 / 异步 | `POST /run` 同步；`POST /tasks` 轮询；终态 Callbacks 并行推送 |
+| 多语言 | 无语言硬编码；请求传 `files` + `steps`（镜像内置 gcc/g++/go） |
+| 多测点 | `test_case_dir`；编译一次按点跑；`stop_on_fail` 可短路 |
+| 编译缓存 | 按语言/编译命令/源码哈希复用产物 |
+| 签名鉴权 | 出入站类微信 HMAC；禁 Bearer |
+| 可观测 | Prometheus；统一 JSON 包络 |
 
-```mermaid
-flowchart LR
-  compile["compile"]
-  run["run"]
-  ok["succeeded"]
-  fail["compile_failed / runtime_error"]
-  limit["TLE / MLE / OLE"]
-  sec["security_violation"]
-  compile --> run
-  compile --> fail
-  run --> ok
-  run --> fail
-  run --> limit
-  run --> sec
-```
+## 技术选型
 
-## 技术栈
-
-- 引擎：C++20 · namespaces · cgroup · seccomp
-- 编排：Python 3.10+ · FastAPI
-- 交付：Docker 双层镜像
+- 运行时：Go 1.27 · go-zero · gRPC
+- 隔离：`pkg/sandbox/linux`
+- 契约：`desc/*.api` · `pb/sandbox.proto`

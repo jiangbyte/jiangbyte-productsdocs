@@ -1,152 +1,40 @@
 ---
-title: "ACOJ"
-description: "在线评测平台：题库、提交、多执行机调度与双端门户"
+title: "项目简介"
+description: "ACOJ 在线评测平台概览"
 ---
 
+# ACOJ
+
+轻量在线评测（Online Judge）：题库管理、在线提交、沙箱判题、竞赛赛制、公告答疑与评测复盘。管理端运营题目与竞赛；门户端面向选手。
+
 - 仓库：<https://github.com/jiangbyte/acoj>
-
-**ACOJ** 是在线评测（OJ）monorepo：在 HEI 脚手架上扩展题库、提交判题与多执行机调度，提供 **Admin**（Vue 3）、**Portal**（React 19）与统一 Spring Boot API。判题执行依赖 [SparkSandbox](https://github.com/jiangfolio/light-sandbox)：**沙箱只编译与限资源运行，AC / WA 在 ACOJ 裁决**。Apache License 2.0。
-
-相对「沙箱内直接出最终结果」的一体化 OJ，隔离执行与题目语义拆开：执行机加权调度、熔断、排水、租约换机；平台保留测例版本、标签、发布校验与做题统计。`modules/oj` 叠在脚手架之上，而不是从零拼一套账号与存储。
-
-```mermaid
-flowchart LR
-  portal["Portal"]
-  admin["Admin"]
-  api["Spring Boot API"]
-  mq["RabbitMQ"]
-  sched["调度 / 熔断 / 换机"]
-  spark["SparkSandbox"]
-  portal --> api
-  admin --> api
-  api --> mq --> sched --> spark
-  spark -->|"stdout / 状态"| api
-  api -->|"AC / WA"| portal
-```
+- 协议：Apache-2.0
+- 判题沙箱：对接 [light-sandbox](https://github.com/jiangfolio/light-sandbox)
 
 ## 界面预览
 
-Admin 端截图（脚手架能力面；OJ 业务页同仓扩展）：
+![工作区](../_assets/workspace.png)
 
-### 工作台
+![账号](../_assets/iam-account.png)
 
-![工作台](../_assets/workspace.png)
+![资源](../_assets/iam-resource.png)
 
-### 组织权限
-
-    
-![账号管理](../_assets/iam-account.png)
-
-![资源管理](../_assets/iam-resource.png)
-
-  
-
-    
-
-### 内容运营
-
-    
-![展示图管理](../_assets/sys-banner.png)
-
-![通知消息](../_assets/message-notice.png)
-
-  
-
-    
-
-### 系统运维
-
-    
 ![系统配置](../_assets/sys-config.png)
 
-![在线会话](../_assets/sys-session.png)
+![审计](../_assets/sys-audit.png)
 
-  
+![主题](../_assets/theme-config.png)
 
-    
+## 能力概览
 
-  
+- **题库**：分类 / 标签 / 难度；Markdown / HTML 题面；样例与测例；支持 FPS / Hydro 等导入
+- **提交与评测**：多语言（C / C++ / Go）；多测点；Pending → AC / WA / TLE / MLE / RE / CE / SE
+- **竞赛**：ACM / OI / IOI / 作业；公开或私有；报名方式多样；封榜与 ACM 滚榜
+- **沟通**：竞赛公告、选手提问与公开答疑
+- **沙箱**：测例落盘 `TestCaseRoot`，输出共享 `OutputRoot`
+- **账号与运维**：门户自助注册；管理端 RBAC、审计、限流
 
-![任务管理](../_assets/sys-job.png)
+## 技术选型
 
-![操作审计](../_assets/sys-audit.png)
-
-  
-
-    
-
-![实名认证审核](../_assets/realname-review.png)
-
-### 个人中心
-
-    
-![公开资料](../_assets/profile-basic.png)
-
-![实名认证](../_assets/profile-identity.png)
-
-  
-
-    
-
-  
-
-![我的消息](../_assets/profile-messages.png)
-
-![账号注销](../_assets/profile-cancel.png)
-
-  
-
-    
-
-### 主题配置
-
-![主题配置](../_assets/theme-config.png)
-
-## 特性
-
-- **双端账号**：ADMIN / PORTAL 独立会话（Sa-Token）；密码 RSA、验证码、失败锁定与限流；JustAuth（可配置）
-- **RBAC**：账号 / 角色 / 部门 / 用户组 / 岗位；菜单、按钮与 API 授权；会话踢出
-- **系统管理**：字典、动态配置（敏感项加密）、Banner、公告、反馈、弱口令库
-- **对象存储**：S3 兼容（MinIO / RustFS / OSS），直链或预签名
-- **运维**：审计与告警、登录日志、运营工作台、`sys_job` / Lock4j
-- **题库**：CRUD、测例 INLINE / OBJECT、标签、参考答案、试跑与发布校验
-- **提交与判题**：多语言入队；RabbitMQ；加权调度、熔断 / 排水 / 租约换机；业务侧裁决
-- **判题节点**：`oj_judge_node` 登记沙箱；心跳探活；`oj_judge_dispatch` 派发审计
-- **个人中心**：公开资料、安全设置、实名认证；做题统计
-
-API 前缀 `/api/v1/admin/*` 与 `/api/v1/portal/*`。子工程：`admin` · `portal` · `server`。
-
-```mermaid
-flowchart TB
-  subgraph product ["产品面"]
-    a["Admin Vue3"]
-    p["Portal React"]
-  end
-  subgraph platform ["平台"]
-    boot["HEI Boot + modules/oj"]
-    iam["账号 / RBAC / 存储"]
-  end
-  subgraph judge ["判题"]
-    q["队列与调度"]
-    sb["SparkSandbox"]
-  end
-  a --> boot
-  p --> boot
-  boot --> iam
-  boot --> q --> sb
-```
-
-## 技术栈
-
-- 后端：JDK 21 · Spring Boot 4.1 · Maven · 虚拟线程
-- 持久化：MySQL / PostgreSQL · MyBatis-Plus · Dynamic Datasource
-- 缓存 / 会话 / 队列：Redis · Redisson · Sa-Token · RabbitMQ
-- 管理端：Vue 3 · Vite · TypeScript · Naive UI · UnoCSS
-- 门户：React 19 · Vite · TypeScript · Ant Design
-- 判题：SparkSandbox（HMAC）
-- 其他：JustAuth · AWS SDK v2（S3）· Hutool · MapStruct · Knife4j / SpringDoc
-
-## 相关项目
-
-- [SparkSandbox](https://github.com/jiangfolio/light-sandbox)：隔离编译与运行
-- [hei-boot](https://github.com/jiangbyte/hei-boot) · [hei-admin](https://github.com/jiangbyte/hei-admin) · [hei-portal](https://github.com/jiangbyte/hei-portal)：server / 双端同源脚手架
+- 后端：Go 1.27 · go-zero · GORM / MySQL · Redis
+- 前端：Vue 3 · TypeScript · Vite · Pinia · antdv-next
