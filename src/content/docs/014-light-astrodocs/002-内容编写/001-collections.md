@@ -7,7 +7,7 @@ description: docs / products / home 三个集合怎么写
 
 用 Typora 等编辑器直接打开 `src/content/` 维护文档。下图为编辑 `002-demo文档/001-快速开始/002-install.md` 的示例：
 
-![Typora 编辑 content 目录](../_assets/feature-markdown.png)
+![Typora 编辑 content 目录](./assets/feature-markdown.png)
 
 ## docs
 

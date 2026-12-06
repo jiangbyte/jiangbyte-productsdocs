@@ -13,17 +13,17 @@ description: "ACOJ 在线评测平台概览"
 
 ## 界面预览
 
-![工作区](../_assets/workspace.png)
+![工作区](./assets/workspace.png)
 
-![账号](../_assets/iam-account.png)
+![账号](./assets/iam-account.png)
 
-![资源](../_assets/iam-resource.png)
+![资源](./assets/iam-resource.png)
 
-![系统配置](../_assets/sys-config.png)
+![系统配置](./assets/sys-config.png)
 
-![审计](../_assets/sys-audit.png)
+![审计](./assets/sys-audit.png)
 
-![主题](../_assets/theme-config.png)
+![主题](./assets/theme-config.png)
 
 ## 能力概览
 

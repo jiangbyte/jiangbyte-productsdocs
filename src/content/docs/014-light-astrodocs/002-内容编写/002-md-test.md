@@ -54,11 +54,11 @@ export function greet(name: string) {
 
 ### Typora `.assets` 资源夹
 
-![assets paste](./002-md-test.assets/paste.svg)
+![assets paste](./assets/paste.svg)
 
 ### 上级共享资源
 
-![shared asset](../../_assets/shared.svg)
+![shared asset](./assets/shared.svg)
 
 ### public 静态路径
 

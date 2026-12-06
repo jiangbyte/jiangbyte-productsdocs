@@ -17,23 +17,23 @@ description: "go-blog 个人博客全栈系统概览"
 
 ### 前台
 
-![首页](../_assets/blog-home.jpg)
+![首页](./assets/blog-home.jpg)
 
-![文章详情](../_assets/blog-post.jpg)
+![文章详情](./assets/blog-post.jpg)
 
-![项目](../_assets/blog-projects.jpg)
+![项目](./assets/blog-projects.jpg)
 
-![搜索](../_assets/blog-search.jpg)
+![搜索](./assets/blog-search.jpg)
 
 ### 管理端
 
-![概览](../_assets/admin-dashboard.jpg)
+![概览](./assets/admin-dashboard.jpg)
 
-![文章管理](../_assets/admin-posts.jpg)
+![文章管理](./assets/admin-posts.jpg)
 
-![站点配置](../_assets/admin-site.jpg)
+![站点配置](./assets/admin-site.jpg)
 
-![个人中心](../_assets/admin-profile.jpg)
+![个人中心](./assets/admin-profile.jpg)
 
 ## 特性
 

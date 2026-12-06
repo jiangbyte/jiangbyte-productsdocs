@@ -13,11 +13,11 @@ description: light-astrodocs 是什么、解决什么问题
 
 多产品文档布局（产品轨 + 侧栏 + 正文 + 本页目录）：
 
-![多产品文档布局](../_assets/feature-docs.png)
+![多产品文档布局](./assets/feature-docs.png)
 
 全部产品与 docs 一级目录同步：
 
-![全部产品](../_assets/feature-products.png)
+![全部产品](./assets/feature-products.png)
 
 ## 技术栈
 

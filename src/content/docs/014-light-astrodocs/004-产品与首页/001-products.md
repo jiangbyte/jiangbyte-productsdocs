@@ -7,13 +7,13 @@ description: products 集合与 docs 产品目录保持同步
 
 `/products` 展示与 docs 一级目录同步的产品卡片（当前为 light-astrodocs、demo）：
 
-![全部产品列表](../_assets/feature-products.png)
+![全部产品列表](./assets/feature-products.png)
 
 ## 详情页
 
 `/products/<id>` 左侧为 Markdown 正文，右侧为封面、元信息与操作按钮：
 
-![产品详情与元信息侧栏](../_assets/feature-product-meta.png)
+![产品详情与元信息侧栏](./assets/feature-product-meta.png)
 
 ## 与文档同步
 

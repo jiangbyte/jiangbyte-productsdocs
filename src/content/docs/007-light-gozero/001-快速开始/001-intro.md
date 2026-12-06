@@ -12,21 +12,21 @@ description: "light-gozero 国密友好全栈脚手架概览"
 
 ## 界面预览
 
-![登录页](../_assets/login.png)
+![登录页](./assets/login.png)
 
-![首页](../_assets/home.png)
+![首页](./assets/home.png)
 
-![用户管理](../_assets/user.png)
+![用户管理](./assets/user.png)
 
-![角色管理](../_assets/role.png)
+![角色管理](./assets/role.png)
 
-![操作日志](../_assets/oper-log.png)
+![操作日志](./assets/oper-log.png)
 
 ### 门户端
 
-![门户首页](../_assets/portal-home.png)
+![门户首页](./assets/portal-home.png)
 
-![个人中心](../_assets/portal-profile.png)
+![个人中心](./assets/portal-profile.png)
 
 ## 开箱能力
 

@@ -46,7 +46,12 @@ async function resolveFsName(parentDir: string, id: string): Promise<string | nu
   try {
     const entries = await readdir(parentDir, { withFileTypes: true });
     const dirs = entries.filter(
-      (d) => d.isDirectory() && !d.name.startsWith('_') && !d.name.endsWith('.assets'),
+      (d) =>
+        d.isDirectory() &&
+        !d.name.startsWith('_') &&
+        !d.name.endsWith('.assets') &&
+        d.name !== 'assets' &&
+        d.name !== 'images',
     );
     const hit =
       dirs.find((d) => d.name === id)?.name ??
@@ -235,7 +240,13 @@ async function findDefaultDocFromFilesystem() {
 
   const products = await readdir(DOCS_ROOT, { withFileTypes: true });
   const productDirs = products
-    .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
+    .filter(
+      (d) =>
+        d.isDirectory() &&
+        !d.name.startsWith('_') &&
+        d.name !== 'assets' &&
+        d.name !== 'images',
+    )
     .sort(
       (a, b) =>
         orderOf(a.name) - orderOf(b.name) ||
@@ -247,7 +258,14 @@ async function findDefaultDocFromFilesystem() {
   for (const product of productDirs) {
     const groups = await readdir(path.join(DOCS_ROOT, product.name), { withFileTypes: true });
     const groupDirs = groups
-      .filter((d) => d.isDirectory() && !d.name.startsWith('_') && !d.name.endsWith('.assets'))
+      .filter(
+        (d) =>
+          d.isDirectory() &&
+          !d.name.startsWith('_') &&
+          !d.name.endsWith('.assets') &&
+          d.name !== 'assets' &&
+          d.name !== 'images',
+      )
       .sort((a, b) => orderOf(a.name) - orderOf(b.name) || a.name.localeCompare(b.name, 'zh-CN'));
 
     for (const group of groupDirs) {
