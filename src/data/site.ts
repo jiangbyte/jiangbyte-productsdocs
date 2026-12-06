@@ -73,6 +73,28 @@ export const siteFooter = {
 };
 
 /**
+ * 备案信息（页脚）。总开关或子项 `enabled: false` 即可关闭。
+ * 上线前请替换为真实备案号；公安备案查询链接可带 `code=` 参数。
+ */
+export const siteBeian = {
+  /** 总开关 */
+  enabled: false,
+  icp: {
+    enabled: true,
+    text: '粤ICP备XXXXXXXX号',
+    href: 'https://beian.miit.gov.cn/',
+  },
+  gongan: {
+    enabled: true,
+    text: '粤公网安备XXXXXXXXXXXXXX号',
+    /** 可改为带 code 的查询页：https://beian.mps.gov.cn/#/query/webSearch?code=… */
+    href: 'https://beian.mps.gov.cn/#/query/webSearch',
+    /** 本地图标：public/images/beian/gongan.png */
+    icon: '/images/beian/gongan.png',
+  },
+};
+
+/**
  * Docs “编辑此页” target repository.
  * Set `editEnabled: false` to hide the edit link.
  * Point `url` at the GitHub (or compatible) repo root.

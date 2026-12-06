@@ -1820,7 +1820,7 @@ body.docs-toc-open {
   color: #1677ff;
 }
 
-/* Site footer — compact copyright only */
+/* Site footer — copyright + optional ICP / 公安备案 */
 .site-footer-compact {
   margin-top: 2rem;
   padding: 1.25rem 1rem 1.5rem;
@@ -1828,6 +1828,40 @@ body.docs-toc-open {
   color: #8c8c8c;
   font-size: 13px;
   text-align: center;
+}
+
+.site-footer-copy {
+  margin: 0;
+}
+
+.site-footer-beian {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+  margin-top: 0.55rem;
+}
+
+.site-footer-beian-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #8c8c8c;
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color 0.15s ease;
+}
+
+.site-footer-beian-link:hover {
+  color: #595959;
+}
+
+.site-footer-beian-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 /* HTTP error pages */
