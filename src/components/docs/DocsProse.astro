@@ -1,0 +1,29 @@
+---
+/**
+ * Shared Markdown body used by docs pages and product detail.
+ * Pair with <CodeCopy /> / <BackToTop /> at the page/layout level.
+ */
+import DocsPageMeta from './DocsPageMeta.astro';
+
+interface Props {
+  class?: string;
+  /** When false, skip pagefind indexing (e.g. empty docs landing). */
+  pagefind?: boolean;
+  updatedLabel?: string | null;
+  editUrl?: string | null;
+}
+
+const {
+  class: className = '',
+  pagefind = true,
+  updatedLabel = null,
+  editUrl = null,
+} = Astro.props;
+---
+
+<div class:list={['docs-prose-shell', className]}>
+  <article class="prose-docs w-full" data-pagefind-body={pagefind ? true : undefined}>
+    <slot />
+  </article>
+  <DocsPageMeta updatedLabel={updatedLabel} editUrl={editUrl} />
+</div>

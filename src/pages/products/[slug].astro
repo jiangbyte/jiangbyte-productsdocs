@@ -1,8 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackToTop from '../../components/BackToTop.astro';
 import DocsAnchor from '../../components/docs/DocsAnchor.astro';
+import CodeCopy from '../../components/docs/CodeCopy.astro';
+import DocsProse from '../../components/docs/DocsProse.astro';
 import { withBase } from '../../lib/base';
+import { buildDocEditUrl, formatDocUpdatedAt, resolveDocUpdatedAt } from '../../lib/docs-meta';
 
 export async function getStaticPaths() {
   const products = await getCollection('products');
@@ -14,6 +18,9 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
+const updatedAt = resolveDocUpdatedAt(entry.filePath);
+const updatedLabel = updatedAt ? formatDocUpdatedAt(updatedAt) : null;
+const editUrl = buildDocEditUrl(entry.filePath);
 const {
   title,
   description,
@@ -149,12 +156,18 @@ const hasToc = headings.some((item) => item.depth >= 2 && item.depth <= 3);
           </div>
         </aside>
 
-        <article class="prose-docs product-detail-body">
+        <DocsProse
+          class="product-detail-body"
+          updatedLabel={updatedLabel}
+          editUrl={editUrl}
+        >
           <Content />
-        </article>
+        </DocsProse>
 
         {hasToc ? <DocsAnchor headings={headings} class="product-docs-anchor" /> : null}
       </div>
     </div>
   </main>
+  <CodeCopy />
+  <BackToTop />
 </BaseLayout>

@@ -7,7 +7,7 @@ import DocsMobileNav from '../components/docs/DocsMobileNav.astro';
 import CodeCopy from '../components/docs/CodeCopy.astro';
 import BackToTop from '../components/BackToTop.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import DocsPageMeta from '../components/docs/DocsPageMeta.astro';
+import DocsProse from '../components/docs/DocsProse.astro';
 import type { DocsNavGroup, DocsProduct, DocsProductTree } from '../lib/docs';
 import type { HeadingItem } from '../types/docs';
 
@@ -62,13 +62,15 @@ const trees =
         'docs-content-scroll min-w-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6 md:px-8 md:py-8',
         !activeSlug && 'is-empty',
       ]}
-      data-pagefind-body
     >
-      <article class="prose-docs w-full">
+      <DocsProse
+        pagefind={Boolean(activeSlug)}
+        updatedLabel={activeSlug ? updatedLabel : null}
+        editUrl={activeSlug ? editUrl : null}
+      >
         {activeSlug ? <h1>{title}</h1> : null}
         <slot />
-      </article>
-      {activeSlug ? <DocsPageMeta updatedLabel={updatedLabel} editUrl={editUrl} /> : null}
+      </DocsProse>
       <SiteFooter />
     </main>
 
