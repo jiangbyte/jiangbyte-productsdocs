@@ -1,9 +1,9 @@
 ---
 title: "ai-skills"
 description: "个人 AI Agent skills / rules 配置（Cursor · Claude · Codex）"
-cover: https://picsum.photos/seed/ai-skills/960/540
+cover: /images/covers/ai-skills.png
 badge: "个人"
-order: 19
+order: 12
 status: "开源"
 audience: "开发者"
 price: "免费"

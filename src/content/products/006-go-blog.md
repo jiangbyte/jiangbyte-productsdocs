@@ -1,9 +1,9 @@
 ---
 title: "go-blog"
 description: "个人博客全栈系统：Go（Gin + GORM）+ Vue 前台 / 管理端 / 简历站。"
-cover: https://picsum.photos/seed/go-blog/960/540
+cover: /images/covers/go-blog.jpg
 badge: "组织"
-order: 6
+order: 5
 status: "开源"
 audience: "开发者"
 price: "免费"

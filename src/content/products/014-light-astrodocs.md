@@ -1,9 +1,9 @@
 ---
 title: "light-astrodocs"
 description: "基于 Astro 的文档站脚手架（多产品文档 · Content Collections · Pagefind）"
-cover: https://picsum.photos/seed/light-astrodocs/960/540
+cover: /images/covers/light-astrodocs.png
 badge: "组织"
-order: 14
+order: 9
 status: "开源"
 audience: "开发者"
 price: "免费"

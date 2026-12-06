@@ -1,8 +1,8 @@
 # jiangbyte-productsdocs
 
-狐栈产品文档站：[products.jiangbyte.cn](https://products.jiangbyte.cn)
+狐栈项目文档站：[products.jiangbyte.cn](https://products.jiangbyte.cn)
 
-基于 [light-astrodocs](https://github.com/jiangfolio/light-astrodocs) 模板，汇集 `jiangbyte` / `jiangfolio` 开源与个人产品介绍。
+基于 [light-astrodocs](https://github.com/jiangfolio/light-astrodocs) 模板，汇集 `jiangbyte` / `jiangfolio` 开源与个人项目介绍。
 
 ## 环境
 
@@ -40,8 +40,8 @@ DEPLOY_SSH_HOST=myserver DEPLOY_REMOTE_DIR=/opt/nginx-gateway/sites/products pnp
 
 ## 内容
 
-- `src/content/products/` — 产品矩阵卡片
-- `src/content/docs/` — 各产品 Markdown 文档（一级目录与产品卡同名）
+- `src/content/products/` — 项目矩阵卡片
+- `src/content/docs/` — 各项目 Markdown 文档（一级目录与项目卡同名）
 - `src/content/home/` — 首页
 - `src/data/site.ts` — 站点品牌 / 导航 / 备案
 - `scripts/deploy.sh` — 构建 + rsync

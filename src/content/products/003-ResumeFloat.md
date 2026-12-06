@@ -1,9 +1,9 @@
 ---
 title: "ResumeFloat"
 description: "跨平台置顶悬浮简历速拷工具"
-cover: https://picsum.photos/seed/ResumeFloat/960/540
+cover: /images/covers/resumefloat.png
 badge: "组织"
-order: 3
+order: 2
 status: "开源"
 audience: "开发者"
 price: "免费"

@@ -1,9 +1,9 @@
 ---
 title: "M3U8 Downloader"
 description: "跨平台桌面端 m3u8 多线程下载器"
-cover: https://picsum.photos/seed/M3u8Downloader/960/540
+cover: /images/covers/m3u8downloader.png
 badge: "组织"
-order: 4
+order: 3
 status: "开源"
 audience: "开发者"
 price: "免费"

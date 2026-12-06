@@ -1,9 +1,9 @@
 ---
 title: "light-lke"
 description: "LKE：大模型知识管理专家系统，基于 light-gozero"
-cover: https://picsum.photos/seed/light-lke/960/540
+cover: /images/covers/light-lke.png
 badge: "组织"
-order: 15
+order: 10
 status: "开源"
 audience: "开发者"
 price: "免费"

@@ -1,9 +1,9 @@
 ---
 title: "玄鉴"
 description: "AI 桌面运维工作台：主机、终端、SFTP 与 LangGraph Agent"
-cover: https://picsum.photos/seed/xuanjian/960/540
+cover: /images/covers/xuanjian.png
 badge: "组织"
-order: 5
+order: 4
 status: "开源"
 audience: "开发者"
 price: "免费"

@@ -1,9 +1,9 @@
 ---
 title: "ACOJ"
 description: "轻量在线评测：题库管理、沙箱判题、竞赛赛制与评测复盘。"
-cover: https://picsum.photos/seed/acoj/960/540
+cover: /images/covers/acoj.png
 badge: "个人"
-order: 11
+order: 8
 status: "开源"
 audience: "开发者"
 price: "免费"

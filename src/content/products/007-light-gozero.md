@@ -1,9 +1,9 @@
 ---
 title: "light-gozero"
 description: "基于 go-zero 的国密友好全栈脚手架：组织权限、登录审计、门户端与可扩展业务服务。"
-cover: https://picsum.photos/seed/light-gozero/960/540
+cover: /images/covers/light-gozero.png
 badge: "组织"
-order: 7
+order: 6
 status: "开源"
 audience: "开发者"
 price: "免费"

@@ -1,8 +1,8 @@
 export const site = {
   name: 'Jiangbyte',
-  tagline: '狐栈产品文档',
+  tagline: '狐栈项目文档',
   description:
-    'jiangbyte / jiangfolio 开源与个人产品文档门户：产品矩阵、Markdown 文档与全文搜索。',
+    'jiangbyte / jiangfolio 开源与个人项目文档门户：项目矩阵、Markdown 文档与全文搜索。',
 };
 
 export type HeaderSlotItem = {
@@ -31,7 +31,7 @@ export type HeaderIconLink = {
 export const headerLinks: HeaderNavLink[] = [
   { key: 'home', label: '首页', href: '/' },
   { key: 'docs', label: '文档', href: '/docs' },
-  { key: 'products', label: '产品', href: '/products' },
+  { key: 'products', label: '项目', href: '/products' },
   {
     key: 'sites',
     label: '站点',

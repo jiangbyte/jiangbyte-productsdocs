@@ -60,7 +60,7 @@ const hasToc = headings.some((item) => item.depth >= 2 && item.depth <= 3);
 <BaseLayout title={title} description={description} activeNav="products">
   <main class="product-detail">
     <div class="product-detail-inner">
-      <a class="product-back" href={withBase('/products')}>← 全部产品</a>
+      <a class="product-back" href={withBase('/products')}>← 全部项目</a>
 
       <div class:list={['product-detail-layout', hasToc && 'has-toc']}>
         <article class="prose-docs product-detail-body">

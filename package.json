@@ -2,7 +2,7 @@
   "name": "jiangbyte-productsdocs",
   "type": "module",
   "version": "1.0.0",
-  "description": "Jiangbyte products documentation portal (products.jiangbyte.cn)",
+  "description": "Jiangbyte projects documentation portal (products.jiangbyte.cn)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

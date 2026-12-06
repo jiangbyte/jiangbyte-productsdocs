@@ -1,9 +1,9 @@
 ---
 title: "imgkit"
 description: "即时、无落盘图像处理：Favicon / 压缩 / 缩放 / 格式转换，FastAPI + Vue3 单进程。"
-cover: https://picsum.photos/seed/imgkit/960/540
+cover: /images/covers/imgkit.png
 badge: "组织"
-order: 2
+order: 1
 status: "开源"
 audience: "开发者"
 price: "免费"

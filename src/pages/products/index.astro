@@ -8,10 +8,10 @@ const products = (await getCollection('products')).sort(
 );
 ---
 
-<BaseLayout title="全部产品" description="与文档产品项目同步的产品矩阵" activeNav="products">
+<BaseLayout title="全部项目" description="jiangbyte / jiangfolio 开源与个人项目矩阵" activeNav="products">
   <main class="product-list w-full px-4 py-12 md:px-6">
-    <h1 class="mb-2 text-3xl font-bold">全部产品</h1>
-    <p class="mb-8 text-[#595959]">与 docs 一级产品目录同步：当前为 light-astrodocs 与 demo，点击卡片查看详情与文档入口。</p>
+    <h1 class="mb-2 text-3xl font-bold">全部项目</h1>
+    <p class="mb-8 text-[#595959]">点击卡片查看详情；有文档的项目可直达阅读入口与 GitHub。</p>
 
     <div class="product-grid">
       {

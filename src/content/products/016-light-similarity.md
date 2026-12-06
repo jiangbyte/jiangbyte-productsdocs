@@ -1,9 +1,9 @@
 ---
 title: "light-similarity"
 description: "基于 go-zero 的代码相似度检测"
-cover: https://picsum.photos/seed/light-similarity/960/540
+cover: /images/covers/light-similarity.png
 badge: "组织"
-order: 16
+order: 11
 status: "开源"
 audience: "开发者"
 price: "免费"

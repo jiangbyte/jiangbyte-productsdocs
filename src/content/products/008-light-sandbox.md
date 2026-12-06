@@ -1,9 +1,9 @@
 ---
 title: "light-sandbox"
 description: "Linux 隔离执行 HTTP 服务：编译、限资源运行与多测例"
-cover: https://picsum.photos/seed/light-sandbox/960/540
+cover: /images/covers/light-sandbox.png
 badge: "组织"
-order: 8
+order: 7
 status: "开源"
 audience: "开发者"
 price: "免费"
