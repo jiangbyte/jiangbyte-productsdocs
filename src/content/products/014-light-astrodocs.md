@@ -19,12 +19,9 @@ meta:
     href: https://github.com/jiangfolio/light-astrodocs
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/light-astrodocs/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangfolio/light-astrodocs
-    variant: secondary
+    variant: primary
     external: true
 ---
 
@@ -51,7 +48,7 @@ Astro 7 · Content Collections · Vue · antdv-next · Tailwind v4 · remark-mat
 pnpm create astro@latest -- --template jiangfolio/light-astrodocs
 ```
 
-或 GitHub **Use this template**。详见 [用作 Astro 模板](/docs/light-astrodocs/快速开始/template)。
+或 GitHub **Use this template**。详见仓库 README。
 
 ## 快速开始
 
@@ -63,6 +60,5 @@ pnpm install && pnpm dev
 
 因配置了 Pages `base`，请打开 http://127.0.0.1:4321/light-astrodocs/ 。
 
-- 文档：[简介](/docs/light-astrodocs/快速开始/intro) · [部署](/docs/light-astrodocs/文档站/deploy)
 - 在线预览：<https://jiangfolio.github.io/light-astrodocs/>
 - 仓库：<https://github.com/jiangfolio/light-astrodocs>

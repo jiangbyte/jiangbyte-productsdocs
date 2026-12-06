@@ -19,12 +19,9 @@ meta:
     href: https://github.com/jiangfolio/light-gozero
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/light-gozero/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangfolio/light-gozero
-    variant: secondary
+    variant: primary
     external: true
 ---
 
@@ -44,7 +41,7 @@ actions:
 
 ## 安全与等保（应用侧）
 
-测评边界：`system` + `portal`（`demoservice` 不纳入）。覆盖身份鉴别、会话控制、RBAC / 三员、审计哈希链、SM2 密文传输、限流与熔断等三级基线能力。详见文档 [安全与等保](/docs/light-gozero/指南/security)。
+测评边界：`system` + `portal`（`demoservice` 不纳入）。覆盖身份鉴别、会话控制、RBAC / 三员、审计哈希链、SM2 密文传输、限流与熔断等三级基线能力。详见仓库 README。
 
 ## 技术选型
 
@@ -65,5 +62,4 @@ make run-portal && make portal-web-dev
 
 管理端 http://127.0.0.1:8081 （`superadmin` / `Admin@123456`）；门户 http://127.0.0.1:8082 。
 
-- 文档：[快速开始](/docs/light-gozero/快速开始/intro) · [常用命令](/docs/light-gozero/指南/commands)
 - 仓库：<https://github.com/jiangfolio/light-gozero>

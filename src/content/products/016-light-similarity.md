@@ -19,12 +19,9 @@ meta:
     href: https://github.com/jiangfolio/light-similarity
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/light-similarity/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangfolio/light-similarity
-    variant: secondary
+    variant: primary
     external: true
 ---
 
@@ -55,5 +52,4 @@ make tidy && make build && make build-cli && make run
 curl -s localhost:8890/api/v1/health
 ```
 
-- 文档：[快速开始](/docs/light-similarity/快速开始/intro) · [输入约定](/docs/light-similarity/指南/input) · [CLI](/docs/light-similarity/指南/cli)
 - 仓库：<https://github.com/jiangfolio/light-similarity>

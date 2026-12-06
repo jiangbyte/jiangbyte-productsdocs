@@ -19,12 +19,9 @@ meta:
     href: https://github.com/jiangfolio/go-blog
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/go-blog/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangfolio/go-blog
-    variant: secondary
+    variant: primary
     external: true
 ---
 
@@ -71,5 +68,4 @@ make env && make install && make sql && make dev
 
 默认管理员 `admin` / `admin123`（上线后请立刻修改）。
 
-- 文档：[快速开始](/docs/go-blog/快速开始/intro) · [部署](/docs/go-blog/指南/deploy)
 - 仓库：<https://github.com/jiangfolio/go-blog>

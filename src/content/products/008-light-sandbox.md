@@ -19,12 +19,9 @@ meta:
     href: https://github.com/jiangfolio/light-sandbox
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/light-sandbox/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangfolio/light-sandbox
-    variant: secondary
+    variant: primary
     external: true
 ---
 
@@ -64,5 +61,4 @@ docker run --rm --privileged --cgroupns=host \
 
 浏览器打开 http://127.0.0.1:8880 。本机编译：`make build && make run`。
 
-- 文档：[快速开始](/docs/light-sandbox/快速开始/intro) · [API](/docs/light-sandbox/参考/api) · [Docker](/docs/light-sandbox/指南/docker)
 - 仓库：<https://github.com/jiangfolio/light-sandbox>

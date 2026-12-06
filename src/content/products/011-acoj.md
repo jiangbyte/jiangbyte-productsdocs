@@ -19,12 +19,9 @@ meta:
     href: https://github.com/jiangbyte/acoj
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/acoj/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangbyte/acoj
-    variant: secondary
+    variant: primary
     external: true
 ---
 
@@ -60,5 +57,4 @@ make sandbox-image && make run-sandbox
 
 管理端 `:8081`（`superadmin` / `Admin@123456`）；门户 `:8082`。
 
-- 文档：[快速开始](/docs/acoj/快速开始/intro) · [测例与沙箱](/docs/acoj/指南/sandbox) · [竞赛](/docs/acoj/指南/contest)
 - 仓库：<https://github.com/jiangbyte/acoj>

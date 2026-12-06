@@ -48,4 +48,3 @@ actions:
 
 - 仓库：<https://github.com/jiangfolio/light-lke>
 - 底座脚手架：<https://github.com/jiangfolio/light-gozero>
-- 底座文档：[light-gozero 快速开始](/docs/light-gozero/快速开始/intro)
