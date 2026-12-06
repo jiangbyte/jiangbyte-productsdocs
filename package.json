@@ -1,0 +1,52 @@
+{
+  "name": "jiangbyte-productsdocs",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Jiangbyte products documentation portal (products.jiangbyte.cn)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "deploy": "bash scripts/deploy.sh"
+  },
+  "keywords": [
+    "astro",
+    "docs",
+    "documentation",
+    "jiangbyte",
+    "products"
+  ],
+  "author": "Charlie",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jiangbyte/jiangbyte-productsdocs.git"
+  },
+  "homepage": "https://products.jiangbyte.cn",
+  "bugs": {
+    "url": "https://github.com/jiangbyte/jiangbyte-productsdocs/issues"
+  },
+  "packageManager": "pnpm@10.28.2",
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/vue": "^7.1.6",
+    "@icon-park/svg": "^1.4.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "antdv-next": "^1.8.4",
+    "astro": "^7.4.14",
+    "astro-pagefind": "^2.0.1",
+    "katex": "^0.19.1",
+    "pinyin-pro": "^3.29.5",
+    "rehype-katex": "^7.0.1",
+    "rehype-mermaid": "^3.0.0",
+    "remark-math": "^6.0.0",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2"
+  }
+}

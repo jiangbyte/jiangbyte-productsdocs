@@ -1,0 +1,83 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import DocsProductRail from '../components/docs/DocsProductRail.astro';
+import DocsSideMenu from '../components/docs/DocsSideMenu.astro';
+import DocsAnchor from '../components/docs/DocsAnchor.astro';
+import DocsMobileNav from '../components/docs/DocsMobileNav.astro';
+import CodeCopy from '../components/docs/CodeCopy.astro';
+import BackToTop from '../components/BackToTop.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import DocsPageMeta from '../components/docs/DocsPageMeta.astro';
+import type { DocsNavGroup, DocsProduct, DocsProductTree } from '../lib/docs';
+import type { HeadingItem } from '../types/docs';
+
+interface Props {
+  title: string;
+  description?: string;
+  product: string;
+  activeSlug: string;
+  products: DocsProduct[];
+  productTrees?: DocsProductTree[];
+  groups: DocsNavGroup[];
+  headings: HeadingItem[];
+  updatedLabel?: string | null;
+  editUrl?: string | null;
+}
+
+const {
+  title,
+  description,
+  product,
+  activeSlug,
+  products,
+  productTrees,
+  groups,
+  headings,
+  updatedLabel,
+  editUrl,
+} = Astro.props;
+
+const trees =
+  productTrees ??
+  products.map((item) => ({
+    ...item,
+    groups: item.id === product ? groups : [],
+  }));
+---
+
+<BaseLayout title={title} description={description} activeNav="docs">
+  <DocsMobileNav
+    slot="mobile-docs"
+    productTrees={trees}
+    activeProduct={product}
+    activeSlug={activeSlug}
+  />
+
+  <div class="docs-shell flex h-[calc(100vh-3.5rem)] w-full overflow-hidden">
+    <DocsProductRail products={products} activeProduct={product} />
+    <DocsSideMenu groups={groups} activeSlug={activeSlug} />
+
+    <main class="docs-content-scroll min-w-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6 md:px-8 md:py-8" data-pagefind-body>
+      <article class="prose-docs w-full">
+        <h1>{title}</h1>
+        <slot />
+      </article>
+      <DocsPageMeta updatedLabel={updatedLabel} editUrl={editUrl} />
+      <SiteFooter />
+    </main>
+
+    <DocsAnchor headings={headings} />
+  </div>
+  <CodeCopy />
+  <BackToTop />
+</BaseLayout>
+
+<style>
+  :global(body:has(.docs-shell)) {
+    overflow: hidden;
+  }
+
+  :global(body.mobile-menu-open) {
+    overflow: hidden;
+  }
+</style>

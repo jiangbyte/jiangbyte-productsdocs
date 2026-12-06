@@ -1,0 +1,51 @@
+---
+import { siteBeian, siteFooter } from '../data/site';
+import { withBase } from '../lib/base';
+
+const showBeian = siteBeian.enabled;
+const showIcp = showBeian && siteBeian.icp.enabled && Boolean(siteBeian.icp.text);
+const showGongan = showBeian && siteBeian.gongan.enabled && Boolean(siteBeian.gongan.text);
+const gonganIcon = siteBeian.gongan.icon ? withBase(siteBeian.gongan.icon) : null;
+---
+
+<footer class="site-footer-compact" data-pagefind-ignore>
+  <p class="site-footer-copy">{siteFooter.copyright}</p>
+
+  {
+    showIcp || showGongan ? (
+      <div class="site-footer-beian">
+        {showIcp ? (
+          <a
+            class="site-footer-beian-link"
+            href={siteBeian.icp.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {siteBeian.icp.text}
+          </a>
+        ) : null}
+        {showGongan ? (
+          <a
+            class="site-footer-beian-link is-gongan"
+            href={siteBeian.gongan.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {gonganIcon ? (
+              <img
+                class="site-footer-beian-icon"
+                src={gonganIcon}
+                alt=""
+                width="18"
+                height="18"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : null}
+            <span>{siteBeian.gongan.text}</span>
+          </a>
+        ) : null}
+      </div>
+    ) : null
+  }
+</footer>

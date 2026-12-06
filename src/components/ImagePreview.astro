@@ -1,0 +1,322 @@
+---
+---
+
+<div
+  class="image-preview"
+  data-image-preview
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="图片预览"
+>
+  <button type="button" class="image-preview-backdrop" data-image-preview-close aria-label="关闭预览"></button>
+
+  <div class="image-preview-viewport" data-image-preview-frame>
+    <img class="image-preview-img" alt="" data-image-preview-img draggable="false" />
+  </div>
+
+  <button
+    type="button"
+    class="image-preview-nav is-prev"
+    data-image-preview-prev
+    aria-label="上一张"
+  >
+    ‹
+  </button>
+  <button
+    type="button"
+    class="image-preview-nav is-next"
+    data-image-preview-next
+    aria-label="下一张"
+  >
+    ›
+  </button>
+  <button type="button" class="image-preview-close" data-image-preview-close aria-label="关闭">
+    ×
+  </button>
+
+  <div class="image-preview-footer">
+    <p class="image-preview-counter" data-image-preview-counter hidden></p>
+    <div class="image-preview-toolbar" data-image-preview-toolbar>
+      <button type="button" data-image-preview-zoom-out aria-label="缩小">−</button>
+      <button
+        type="button"
+        data-image-preview-zoom-reset
+        aria-label="重置缩放"
+        data-image-preview-zoom-label
+      >
+        100%
+      </button>
+      <button type="button" data-image-preview-zoom-in aria-label="放大">+</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SELECTOR = '.prose-docs img, .home-feature-media img, .product-info-cover img';
+  const MIN_ZOOM = 1;
+  const MAX_ZOOM = 5;
+  const ZOOM_STEP = 0.25;
+
+  function setupImagePreview() {
+    const root = document.querySelector<HTMLElement>('[data-image-preview]');
+    const frame = document.querySelector<HTMLElement>('[data-image-preview-frame]');
+    const previewImg = document.querySelector<HTMLImageElement>('[data-image-preview-img]');
+    const counter = document.querySelector<HTMLElement>('[data-image-preview-counter]');
+    const zoomLabel = document.querySelector<HTMLElement>('[data-image-preview-zoom-label]');
+    const prevBtn = document.querySelector<HTMLButtonElement>('[data-image-preview-prev]');
+    const nextBtn = document.querySelector<HTMLButtonElement>('[data-image-preview-next]');
+    const zoomInBtn = document.querySelector<HTMLButtonElement>('[data-image-preview-zoom-in]');
+    const zoomOutBtn = document.querySelector<HTMLButtonElement>('[data-image-preview-zoom-out]');
+    const zoomResetBtn = document.querySelector<HTMLButtonElement>('[data-image-preview-zoom-reset]');
+    if (!root || !frame || !previewImg) return;
+
+    let lastFocused: HTMLElement | null = null;
+    let sources: HTMLImageElement[] = [];
+    let index = 0;
+    let scale = 1;
+    let offsetX = 0;
+    let offsetY = 0;
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let originX = 0;
+    let originY = 0;
+
+    const refreshSources = () => {
+      sources = [...document.querySelectorAll<HTMLImageElement>(SELECTOR)].filter(
+        (img) => !img.closest('[data-image-preview]'),
+      );
+    };
+
+    const lockScroll = (locked: boolean) => {
+      document.documentElement.classList.toggle('image-preview-open', locked);
+      document.body.classList.toggle('image-preview-open', locked);
+    };
+
+    const applyTransform = () => {
+      previewImg.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${scale})`;
+      root.classList.toggle('is-zoomed', scale > 1.01);
+      frame.classList.toggle('is-zoomed', scale > 1.01);
+      if (zoomLabel) zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+      if (zoomOutBtn) zoomOutBtn.disabled = scale <= MIN_ZOOM + 0.001;
+      if (zoomInBtn) zoomInBtn.disabled = scale >= MAX_ZOOM - 0.001;
+    };
+
+    const resetZoom = () => {
+      scale = 1;
+      offsetX = 0;
+      offsetY = 0;
+      applyTransform();
+    };
+
+    const setZoom = (next: number, aroundX?: number, aroundY?: number) => {
+      const clamped = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Number(next.toFixed(3))));
+      if (Math.abs(clamped - scale) < 0.001) {
+        applyTransform();
+        return;
+      }
+
+      if (aroundX != null && aroundY != null) {
+        const rect = frame.getBoundingClientRect();
+        const cx = aroundX - rect.left - rect.width / 2;
+        const cy = aroundY - rect.top - rect.height / 2;
+        const ratio = clamped / scale;
+        offsetX = cx - (cx - offsetX) * ratio;
+        offsetY = cy - (cy - offsetY) * ratio;
+      }
+
+      scale = clamped;
+      if (scale <= 1.01) {
+        scale = 1;
+        offsetX = 0;
+        offsetY = 0;
+      }
+      applyTransform();
+    };
+
+    const syncChrome = () => {
+      const many = sources.length > 1;
+      if (prevBtn) prevBtn.hidden = !many;
+      if (nextBtn) nextBtn.hidden = !many;
+      if (counter) {
+        if (many) {
+          counter.hidden = false;
+          counter.textContent = `${index + 1} / ${sources.length}`;
+        } else {
+          counter.hidden = true;
+          counter.textContent = '';
+        }
+      }
+    };
+
+    const close = () => {
+      if (root.hasAttribute('hidden')) return;
+      root.setAttribute('hidden', '');
+      root.classList.remove('is-open', 'is-zoomed');
+      previewImg.removeAttribute('src');
+      previewImg.alt = '';
+      resetZoom();
+      lockScroll(false);
+      lastFocused?.focus?.();
+      lastFocused = null;
+    };
+
+    const openAt = (nextIndex: number) => {
+      refreshSources();
+      if (!sources.length) return;
+      index = ((nextIndex % sources.length) + sources.length) % sources.length;
+      const source = sources[index];
+      lastFocused ??= document.activeElement as HTMLElement | null;
+      previewImg.src = source.currentSrc || source.src;
+      previewImg.alt = source.alt || '预览图片';
+      resetZoom();
+      syncChrome();
+      root.removeAttribute('hidden');
+      requestAnimationFrame(() => root.classList.add('is-open'));
+      lockScroll(true);
+    };
+
+    const openFrom = (img: HTMLImageElement) => {
+      refreshSources();
+      const found = sources.indexOf(img);
+      openAt(found >= 0 ? found : 0);
+    };
+
+    const bindImages = () => {
+      refreshSources();
+      for (const img of sources) {
+        if (img.dataset.previewBound === '1') continue;
+        img.dataset.previewBound = '1';
+        img.classList.add('is-previewable');
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', img.alt ? `预览：${img.alt}` : '点击预览图片');
+        img.addEventListener('click', (event) => {
+          event.preventDefault();
+          openFrom(img);
+        });
+        img.addEventListener('keydown', (event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          openFrom(img);
+        });
+      }
+    };
+
+    if (root.dataset.previewUiBound !== '1') {
+      root.dataset.previewUiBound = '1';
+
+      for (const button of root.querySelectorAll('[data-image-preview-close]')) {
+        button.addEventListener('click', close);
+      }
+      prevBtn?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        openAt(index - 1);
+      });
+      nextBtn?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        openAt(index + 1);
+      });
+      zoomInBtn?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setZoom(scale + ZOOM_STEP);
+      });
+      zoomOutBtn?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setZoom(scale - ZOOM_STEP);
+      });
+      zoomResetBtn?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        resetZoom();
+      });
+
+      frame.addEventListener(
+        'wheel',
+        (event) => {
+          if (root.hasAttribute('hidden')) return;
+          event.preventDefault();
+          const delta = event.deltaY > 0 ? -ZOOM_STEP : ZOOM_STEP;
+          setZoom(scale + delta, event.clientX, event.clientY);
+        },
+        { passive: false },
+      );
+
+      frame.addEventListener('dblclick', (event) => {
+        event.preventDefault();
+        if (scale > 1.01) resetZoom();
+        else setZoom(2, event.clientX, event.clientY);
+      });
+
+      frame.addEventListener('pointerdown', (event) => {
+        if (event.target !== previewImg && event.target !== frame) return;
+        if (scale <= 1.01) return;
+        dragging = true;
+        dragStartX = event.clientX;
+        dragStartY = event.clientY;
+        originX = offsetX;
+        originY = offsetY;
+        frame.setPointerCapture(event.pointerId);
+        frame.classList.add('is-dragging');
+      });
+
+      frame.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        offsetX = originX + (event.clientX - dragStartX);
+        offsetY = originY + (event.clientY - dragStartY);
+        applyTransform();
+      });
+
+      const endDrag = (event: PointerEvent) => {
+        if (!dragging) return;
+        dragging = false;
+        frame.classList.remove('is-dragging');
+        try {
+          frame.releasePointerCapture(event.pointerId);
+        } catch {
+          /* ignore */
+        }
+      };
+      frame.addEventListener('pointerup', endDrag);
+      frame.addEventListener('pointercancel', endDrag);
+
+      document.addEventListener('keydown', (event) => {
+        if (root.hasAttribute('hidden')) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          close();
+          return;
+        }
+        if (event.key === '+' || event.key === '=') {
+          event.preventDefault();
+          setZoom(scale + ZOOM_STEP);
+          return;
+        }
+        if (event.key === '-' || event.key === '_') {
+          event.preventDefault();
+          setZoom(scale - ZOOM_STEP);
+          return;
+        }
+        if (event.key === '0') {
+          event.preventDefault();
+          resetZoom();
+          return;
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          openAt(index + 1);
+          return;
+        }
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          openAt(index - 1);
+        }
+      });
+    }
+
+    bindImages();
+  }
+
+  setupImagePreview();
+  document.addEventListener('astro:page-load', setupImagePreview);
+</script>

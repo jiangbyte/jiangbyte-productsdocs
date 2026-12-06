@@ -1,0 +1,201 @@
+---
+import Icon from './icons/Icon.astro';
+import { headerIconLinks, headerLinks } from '../data/site';
+import { withBase } from '../lib/base';
+
+interface Props {
+  activeNav?: string;
+}
+
+const { activeNav = 'home' } = Astro.props;
+
+const iconByNavKey: Record<string, 'home' | 'docs' | 'products' | 'link' | 'version'> = {
+  home: 'home',
+  docs: 'docs',
+  products: 'products',
+  'quick-links': 'link',
+  versions: 'version',
+};
+---
+
+<button
+  type="button"
+  class="mobile-menu-trigger lg:hidden"
+  data-mobile-menu-open
+  aria-label="打开菜单"
+  aria-expanded="false"
+  aria-controls="mobile-menu-drawer"
+>
+  <Icon name="menu" size={20} />
+</button>
+
+<div class="mobile-menu" data-mobile-menu hidden>
+  <div class="mobile-menu-backdrop" data-mobile-menu-close tabindex="-1"></div>
+  <aside
+    id="mobile-menu-drawer"
+    class="mobile-menu-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="站点菜单"
+  >
+    <div class="mobile-menu-header">
+      <span class="mobile-menu-header-title">菜单</span>
+      <button
+        type="button"
+        class="mobile-menu-close"
+        data-mobile-menu-close
+        aria-label="关闭菜单"
+      >
+        <Icon name="close" size={18} />
+      </button>
+    </div>
+
+    <nav class="mobile-menu-body mobile-tree" aria-label="站点菜单">
+      {
+        headerLinks.map((link) =>
+          link.key === 'docs' ? (
+            <details class="mobile-tree-branch" open={activeNav === 'docs'}>
+              <summary class="mobile-tree-summary">
+                <Icon name="docs" size={16} />
+                <span class="mobile-tree-label">{link.label}</span>
+                <Icon name="chevron" size={14} class="mobile-tree-chevron" />
+              </summary>
+              <div class="mobile-tree-children">
+                <a href={withBase(link.href!)} class="mobile-tree-link" data-mobile-menu-close>
+                  <Icon name="docs" size={15} />
+                  <span class="mobile-tree-label">文档首页</span>
+                </a>
+                <slot name="docs" />
+              </div>
+            </details>
+          ) : link.items?.length ? (
+            <details class="mobile-tree-branch">
+              <summary class="mobile-tree-summary">
+                <Icon name={iconByNavKey[link.key] ?? 'link'} size={16} />
+                <span class="mobile-tree-label">{link.label}</span>
+                <Icon name="chevron" size={14} class="mobile-tree-chevron" />
+              </summary>
+              <div class="mobile-tree-children">
+                {link.items.map((item) =>
+                  item.external ? (
+                    <a
+                      class="mobile-tree-link"
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-mobile-menu-close
+                    >
+                      <Icon name="external" size={15} />
+                      <span class="mobile-tree-label">{item.label}</span>
+                    </a>
+                  ) : (
+                    <a class="mobile-tree-link" href={withBase(item.href)} data-mobile-menu-close>
+                      <Icon name="file" size={15} />
+                      <span class="mobile-tree-label">{item.label}</span>
+                    </a>
+                  ),
+                )}
+              </div>
+            </details>
+          ) : (
+            <a
+              href={withBase(link.href!)}
+              class:list={['mobile-tree-link', activeNav === link.key && 'is-active']}
+              data-mobile-menu-close
+            >
+              <Icon name={iconByNavKey[link.key] ?? 'file'} size={16} />
+              <span class="mobile-tree-label">{link.label}</span>
+            </a>
+          ),
+        )
+      }
+
+      {
+        headerIconLinks.map((link) =>
+          link.external ? (
+            <a
+              class="mobile-tree-link"
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-mobile-menu-close
+            >
+              <Icon name={link.icon} size={16} />
+              <span class="mobile-tree-label">{link.label}</span>
+            </a>
+          ) : (
+            <a class="mobile-tree-link" href={link.href} data-mobile-menu-close>
+              <Icon name={link.icon} size={16} />
+              <span class="mobile-tree-label">{link.label}</span>
+            </a>
+          ),
+        )
+      }
+    </nav>
+  </aside>
+</div>
+
+<script>
+  function setupMobileMenu() {
+    const root = document.querySelector<HTMLElement>('[data-mobile-menu]');
+    const openBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-open]');
+    if (!root || !openBtn) return;
+
+    if (root.parentElement !== document.body) {
+      document.body.appendChild(root);
+    }
+
+    const closeTargets = root.querySelectorAll<HTMLElement>('[data-mobile-menu-close]');
+    let closeTimer = 0;
+
+    const setOpen = (open: boolean) => {
+      window.clearTimeout(closeTimer);
+      openBtn.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('mobile-menu-open', open);
+
+      if (open) {
+        root.hidden = false;
+        requestAnimationFrame(() => {
+          root.classList.add('is-open');
+        });
+        return;
+      }
+
+      root.classList.remove('is-open');
+      closeTimer = window.setTimeout(() => {
+        root.hidden = true;
+      }, 200);
+    };
+
+    const onOpen = () => setOpen(true);
+    const onClose = () => setOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+
+    openBtn.addEventListener('click', onOpen);
+    for (const el of closeTargets) {
+      el.addEventListener('click', onClose);
+    }
+    document.addEventListener('keydown', onKeyDown);
+    onClose();
+
+    return () => {
+      openBtn.removeEventListener('click', onOpen);
+      for (const el of closeTargets) {
+        el.removeEventListener('click', onClose);
+      }
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.classList.remove('mobile-menu-open');
+    };
+  }
+
+  let cleanup: (() => void) | undefined;
+  const boot = () => {
+    cleanup?.();
+    cleanup = setupMobileMenu();
+  };
+
+  boot();
+  document.addEventListener('astro:page-load', boot);
+</script>

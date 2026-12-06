@@ -1,0 +1,118 @@
+---
+import Search from 'astro-pagefind/components/Search.astro';
+import Icon from './icons/Icon.astro';
+---
+
+<div class="header-search-root">
+  <button
+    type="button"
+    class="header-search-trigger"
+    data-search-open
+    aria-label="搜索文档"
+    aria-expanded="false"
+    aria-controls="header-search-shell"
+  >
+    <Icon name="search" size={20} />
+  </button>
+
+  <div id="header-search-shell" class="header-search-shell" data-search-shell>
+    <div class="header-search-backdrop" data-search-close tabindex="-1"></div>
+    <div class="header-search-box">
+      <div class="header-search">
+        <Search
+          className="pagefind-ui header-pagefind"
+          searchboxOptions={{ placeholder: '搜索文档' }}
+        />
+      </div>
+      <button
+        type="button"
+        class="header-search-close"
+        data-search-close
+        aria-label="关闭搜索"
+      >
+        <Icon name="close" size={18} />
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setupHeaderSearch() {
+    const openBtn = document.querySelector<HTMLButtonElement>('[data-search-open]');
+    const shell = document.querySelector<HTMLElement>('[data-search-shell]');
+    if (!openBtn || !shell) return;
+
+    // Escape header backdrop-filter containing block on mobile overlay
+    const ensureBodyHost = () => {
+      if (window.matchMedia('(max-width: 767.98px)').matches) {
+        if (shell.parentElement !== document.body) {
+          document.body.appendChild(shell);
+        }
+      } else if (shell.parentElement === document.body) {
+        const root = document.querySelector('.header-search-root');
+        root?.appendChild(shell);
+      }
+    };
+
+    ensureBodyHost();
+
+    const closeTargets = shell.querySelectorAll<HTMLElement>('[data-search-close]');
+
+    const focusInput = () => {
+      const input = shell.querySelector<HTMLInputElement>(
+        'input, .pf-searchbox-input, [type="search"]',
+      );
+      input?.focus();
+    };
+
+    const setOpen = (open: boolean) => {
+      ensureBodyHost();
+      openBtn.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('header-search-open', open);
+      shell.classList.toggle('is-open', open);
+
+      if (open) {
+        requestAnimationFrame(focusInput);
+      }
+    };
+
+    const onOpen = () => setOpen(true);
+    const onClose = () => setOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    const onResize = () => {
+      ensureBodyHost();
+      if (window.matchMedia('(min-width: 768px)').matches) {
+        onClose();
+      }
+    };
+
+    openBtn.addEventListener('click', onOpen);
+    for (const el of closeTargets) {
+      el.addEventListener('click', onClose);
+    }
+    document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    onClose();
+
+    return () => {
+      openBtn.removeEventListener('click', onOpen);
+      for (const el of closeTargets) {
+        el.removeEventListener('click', onClose);
+      }
+      document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+      document.body.classList.remove('header-search-open');
+    };
+  }
+
+  let cleanup: (() => void) | undefined;
+  const boot = () => {
+    cleanup?.();
+    cleanup = setupHeaderSearch();
+  };
+
+  boot();
+  document.addEventListener('astro:page-load', boot);
+</script>

@@ -1,0 +1,32 @@
+---
+import type { DocsProduct } from '../../lib/docs';
+import { withBase } from '../../lib/base';
+
+interface Props {
+  products: DocsProduct[];
+  activeProduct: string;
+}
+
+const { products, activeProduct } = Astro.props;
+const showRail = products.length > 1;
+---
+
+{
+  showRail && (
+    <aside
+      class="docs-product-rail hidden h-full w-[180px] shrink-0 overflow-y-auto border-r border-[#f0f0f0] bg-white lg:block"
+      data-pagefind-ignore
+    >
+      <nav class="docs-rail-nav py-3" aria-label="产品文档">
+        {products.map((product) => (
+          <a
+            href={encodeURI(withBase(`/docs/${product.defaultDoc}`))}
+            class:list={['docs-rail-link', activeProduct === product.id && 'is-active']}
+          >
+            {product.label}
+          </a>
+        ))}
+      </nav>
+    </aside>
+  )
+}

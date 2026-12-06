@@ -1,0 +1,34 @@
+---
+import type { DocsNavGroup } from '../../lib/docs';
+import { withBase } from '../../lib/base';
+
+interface Props {
+  groups: DocsNavGroup[];
+  activeSlug: string;
+}
+
+const { groups, activeSlug } = Astro.props;
+---
+
+<aside
+  class="docs-side-menu hidden h-full w-[220px] shrink-0 overflow-y-auto border-r border-[#f0f0f0] bg-white md:block"
+  data-pagefind-ignore
+>
+  <nav class="docs-side-nav py-3" aria-label="文档目录">
+    {
+      groups.map((group) => (
+        <div class="docs-nav-group">
+          <div class="docs-nav-group-title">{group.title}</div>
+          {group.items.map((item) => (
+            <a
+              href={encodeURI(withBase(`/docs/${item.slug}`))}
+              class:list={['docs-nav-link', activeSlug === item.slug && 'is-active']}
+            >
+              {item.title}
+            </a>
+          ))}
+        </div>
+      ))
+    }
+  </nav>
+</aside>

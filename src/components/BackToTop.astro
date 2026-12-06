@@ -1,0 +1,77 @@
+---
+import Icon from './icons/Icon.astro';
+---
+
+<button
+  type="button"
+  class="back-to-top"
+  data-back-to-top
+  aria-label="回到顶部"
+  hidden
+>
+  <Icon name="to-top" size={20} />
+</button>
+
+<script>
+  function setupBackToTop() {
+    const btn = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+    if (!btn) return;
+
+    const scrollParent =
+      document.querySelector<HTMLElement>('.docs-content-scroll') ??
+      (document.scrollingElement as HTMLElement | null);
+
+    if (!scrollParent) return;
+
+    const threshold = 320;
+
+    const getScrollTop = () => {
+      if (scrollParent === document.scrollingElement) {
+        return window.scrollY || document.documentElement.scrollTop || 0;
+      }
+      return scrollParent.scrollTop;
+    };
+
+    const sync = () => {
+      const show = getScrollTop() > threshold;
+      btn.hidden = !show;
+      btn.classList.toggle('is-visible', show);
+    };
+
+    const onClick = () => {
+      if (scrollParent === document.scrollingElement) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      scrollParent.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const onScroll = () => sync();
+
+    if (scrollParent === document.scrollingElement) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+    } else {
+      scrollParent.addEventListener('scroll', onScroll, { passive: true });
+    }
+    btn.addEventListener('click', onClick);
+    sync();
+
+    return () => {
+      if (scrollParent === document.scrollingElement) {
+        window.removeEventListener('scroll', onScroll);
+      } else {
+        scrollParent.removeEventListener('scroll', onScroll);
+      }
+      btn.removeEventListener('click', onClick);
+    };
+  }
+
+  let cleanup: (() => void) | undefined;
+  const boot = () => {
+    cleanup?.();
+    cleanup = setupBackToTop();
+  };
+
+  boot();
+  document.addEventListener('astro:page-load', boot);
+</script>

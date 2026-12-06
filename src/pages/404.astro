@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ErrorPage from '../components/ErrorPage.astro';
+
+Astro.response.status = 404;
+---
+
+<BaseLayout title="页面未找到" description="请求的页面不存在或已被移动。" activeNav="home">
+  <ErrorPage
+    code={404}
+    title="页面未找到"
+    description="你访问的地址不存在，可能已被移动、重命名，或输入有误。请返回首页或从文档导航继续浏览。"
+  />
+</BaseLayout>

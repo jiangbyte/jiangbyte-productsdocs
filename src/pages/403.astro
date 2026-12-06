@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ErrorPage from '../components/ErrorPage.astro';
+
+Astro.response.status = 403;
+---
+
+<BaseLayout title="无权访问" description="你没有权限访问该资源。" activeNav="home">
+  <ErrorPage
+    code={403}
+    title="无权访问"
+    description="当前账号或网络环境没有权限打开该页面。如需访问内部文档，请联系站点管理员开通权限。"
+    actions={[
+      { label: '返回首页', href: '/', variant: 'primary' },
+      { label: '公开文档', href: '/docs', variant: 'secondary' },
+    ]}
+  />
+</BaseLayout>

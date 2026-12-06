@@ -1,0 +1,53 @@
+---
+/**
+ * `/docs` entry: render the default doc in place.
+ * Avoid Astro.redirect() — static hosts emit a visible "Redirecting from …" HTML page.
+ */
+import { render } from 'astro:content';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import {
+  buildDocsProducts,
+  buildDocsProductTrees,
+  buildNavGroups,
+  getAllDocs,
+  getDefaultDocPath,
+  getDocProductId,
+} from '../../lib/docs';
+import { buildDocEditUrl, formatDocUpdatedAt, resolveDocUpdatedAt } from '../../lib/docs-meta';
+
+const defaultPath = await getDefaultDocPath();
+if (!defaultPath) {
+  throw new Error('No docs found under src/content/docs/{product}/{group}/*.md');
+}
+
+const docs = await getAllDocs();
+const entry = docs.find((doc) => doc.id === defaultPath);
+if (!entry) {
+  throw new Error(`Default doc not found: ${defaultPath}`);
+}
+
+const { Content, headings } = await render(entry);
+const products = await buildDocsProducts(docs);
+const productTrees = await buildDocsProductTrees(docs, products);
+const product = getDocProductId(entry);
+const groups = await buildNavGroups(docs, product);
+
+const updatedAt = resolveDocUpdatedAt(entry.filePath);
+const updatedLabel = updatedAt ? formatDocUpdatedAt(updatedAt) : null;
+const editUrl = buildDocEditUrl(entry.filePath);
+---
+
+<DocsLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  product={product}
+  activeSlug={entry.id}
+  products={products}
+  productTrees={productTrees}
+  groups={groups}
+  headings={headings}
+  updatedLabel={updatedLabel}
+  editUrl={editUrl}
+>
+  <Content />
+</DocsLayout>

@@ -1,0 +1,99 @@
+---
+import Icon from './icons/Icon.astro';
+import type { HeaderNavLink } from '../data/site';
+import { withBase } from '../lib/base';
+
+interface Props {
+  menus: Array<HeaderNavLink & { items: NonNullable<HeaderNavLink['items']> }>;
+  activeKey?: string;
+  class?: string;
+}
+
+const { menus, activeKey, class: className = '' } = Astro.props;
+---
+
+<div class:list={['header-menus', className]} data-pagefind-ignore data-header-menus>
+  {
+    menus.map((menu) => (
+      <details class="header-menu">
+        <summary
+          class:list={['header-menu-trigger', activeKey === menu.key && 'is-active']}
+        >
+          <span>{menu.label}</span>
+          <Icon name="chevron" size={12} class="header-menu-chevron" />
+        </summary>
+        <div class="header-menu-panel" role="menu">
+          {menu.items.map((item) =>
+            item.external ? (
+              <a
+                class="header-menu-item"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                role="menuitem"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <a class="header-menu-item" href={withBase(item.href)} role="menuitem">
+                {item.label}
+              </a>
+            ),
+          )}
+        </div>
+      </details>
+    ))
+  }
+</div>
+
+<script>
+  function setupHeaderMenus() {
+    const roots = [...document.querySelectorAll<HTMLElement>('[data-header-menus]')];
+    const cleanups: Array<() => void> = [];
+
+    for (const root of roots) {
+      const menus = [...root.querySelectorAll<HTMLDetailsElement>('details.header-menu')];
+
+      const closeOthers = (current?: HTMLDetailsElement) => {
+        for (const menu of menus) {
+          if (menu !== current) menu.open = false;
+        }
+      };
+
+      const onToggle = (event: Event) => {
+        const menu = event.currentTarget as HTMLDetailsElement;
+        if (menu.open) closeOthers(menu);
+      };
+
+      const onPointerDown = (event: PointerEvent) => {
+        if (!(event.target instanceof Node) || root.contains(event.target)) return;
+        closeOthers();
+      };
+
+      for (const menu of menus) {
+        menu.addEventListener('toggle', onToggle);
+      }
+      document.addEventListener('pointerdown', onPointerDown);
+
+      cleanups.push(() => {
+        for (const menu of menus) {
+          menu.removeEventListener('toggle', onToggle);
+        }
+        document.removeEventListener('pointerdown', onPointerDown);
+      });
+    }
+
+    return () => {
+      for (const dispose of cleanups) dispose();
+    };
+  }
+
+  let cleanup: (() => void) | undefined;
+  const boot = () => {
+    cleanup?.();
+    cleanup = setupHeaderMenus();
+  };
+
+  boot();
+  document.addEventListener('astro:page-load', boot);
+</script>

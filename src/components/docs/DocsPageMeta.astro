@@ -1,0 +1,33 @@
+---
+import Icon from '../icons/Icon.astro';
+
+interface Props {
+  updatedLabel?: string | null;
+  editUrl?: string | null;
+}
+
+const { updatedLabel, editUrl } = Astro.props;
+const show = Boolean(updatedLabel || editUrl);
+---
+
+{
+  show ? (
+    <div class="docs-page-meta" data-pagefind-ignore>
+      {updatedLabel ? (
+        <span class="docs-page-meta-item">更新日期：{updatedLabel}</span>
+      ) : null}
+      {editUrl ? (
+        <a
+          class="docs-page-meta-edit"
+          href={editUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="github" size={14} />
+          <span>编辑此页</span>
+          <Icon name="external" size={12} />
+        </a>
+      ) : null}
+    </div>
+  ) : null
+}

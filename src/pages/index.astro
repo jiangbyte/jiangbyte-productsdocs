@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/icons/Icon.astro';
+import { site } from '../data/site';
+import { withBase } from '../lib/base';
+
+const [home] = await getCollection('home');
+if (!home) {
+  throw new Error('Missing src/content/home/*.md homepage entry');
+}
+
+const { Content } = await render(home);
+const { brand, headline, description, actions, features } = home.data;
+const linkActions = actions.filter((action) => action.variant === 'link');
+const primaryActions = actions.filter((action) => action.variant !== 'link');
+const hasBody = Boolean(home.body?.trim());
+---
+
+<BaseLayout title={site.name} description={description} activeNav="home">
+  <main class="home-page">
+    <section class="home-hero">
+      <div class="home-hero-copy">
+        <h1 class="home-brand">{brand}</h1>
+        <p class="home-headline">{headline}</p>
+        <p class="home-desc">{description}</p>
+
+        {
+          actions.length > 0 ? (
+            <div class="home-cta-bar">
+              {linkActions.length > 0 ? (
+                <div class="home-socials">
+                  {linkActions.map((action) =>
+                    action.external ? (
+                      <a
+                        class="home-social-link"
+                        href={action.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {action.icon ? <Icon name={action.icon} size={18} /> : null}
+                        <span>{action.label}</span>
+                      </a>
+                    ) : (
+                      <a class="home-social-link" href={withBase(action.href)}>
+                        {action.icon ? <Icon name={action.icon} size={18} /> : null}
+                        <span>{action.label}</span>
+                      </a>
+                    ),
+                  )}
+                </div>
+              ) : null}
+              {primaryActions.map((action) =>
+                action.external ? (
+                  <a
+                    class={`home-cta home-cta-${action.variant}`}
+                    href={action.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {action.label}
+                  </a>
+                ) : (
+                  <a class={`home-cta home-cta-${action.variant}`} href={withBase(action.href)}>
+                    {action.label}
+                  </a>
+                ),
+              )}
+            </div>
+          ) : null
+        }
+      </div>
+    </section>
+
+    {
+      features.length > 0 ? (
+        <section class="home-features">
+          {features.map((feature, index) => (
+            <div
+              class:list={['home-feature', index % 2 === 1 && 'is-reverse']}
+              data-home-reveal
+              style={`--home-reveal-delay: ${0.08 + index * 0.12}s`}
+            >
+              <div class="home-feature-media">
+                <Image
+                  src={feature.image}
+                  alt={feature.imageAlt ?? feature.title}
+                  widths={[640, 960, 1280]}
+                  sizes="(max-width: 900px) 100vw, 560px"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="home-feature-copy">
+                <h2 class="home-feature-title">{feature.title}</h2>
+                <p class="home-feature-desc">{feature.description}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+      ) : null
+    }
+
+    {
+      hasBody ? (
+        <section class="home-body prose-docs">
+          <Content />
+        </section>
+      ) : null
+    }
+  </main>
+</BaseLayout>
+
+<script>
+  function setupHomeReveal() {
+    const items = [...document.querySelectorAll<HTMLElement>('[data-home-reveal]')];
+    if (!items.length) return;
+
+    const reveal = (el: HTMLElement) => {
+      el.classList.add('is-revealed');
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      for (const el of items) reveal(el);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          reveal(entry.target as HTMLElement);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' },
+    );
+
+    for (const el of items) observer.observe(el);
+
+    return () => observer.disconnect();
+  }
+
+  let cleanup: (() => void) | undefined;
+  const boot = () => {
+    cleanup?.();
+    cleanup = setupHomeReveal();
+  };
+  boot();
+  document.addEventListener('astro:page-load', boot);
+</script>
