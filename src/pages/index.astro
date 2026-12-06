@@ -16,10 +16,12 @@ const { brand, headline, description, actions, features } = home.data;
 const linkActions = actions.filter((action) => action.variant === 'link');
 const primaryActions = actions.filter((action) => action.variant !== 'link');
 const hasBody = Boolean(home.body?.trim());
+const noFeatures = features.length === 0;
+const heroOnly = noFeatures && !hasBody;
 ---
 
 <BaseLayout title={site.name} description={description} activeNav="home">
-  <main class="home-page">
+  <main class:list={['home-page', noFeatures && 'is-no-features', heroOnly && 'is-hero-only']}>
     <section class="home-hero">
       <div class="home-hero-copy">
         <h1 class="home-brand">{brand}</h1>
