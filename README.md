@@ -112,7 +112,7 @@ http://127.0.0.1:4321/light-astrodocs/
 - Demo 产品（可删）：`/light-astrodocs/docs/demo-wen-dang/kuai-su-kai-shi/intro/`
 - 部署说明：文档「[部署到 GitHub Pages](https://jiangfolio.github.io/light-astrodocs/docs/light-astrodocs-wen-dang/wen-dang-zhan/deploy/)」
 
-磁盘目录可用中文；构建后自动转拼音 URL。分组顺序 / 中文标题写在 `_meta.md`，页面顺序用 frontmatter `order`。站点配置见 [`src/data/site.ts`](src/data/site.ts)；部署见 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)。
+磁盘目录可用中文，并用 `NNN-名称` 排序；构建后去掉序号并转拼音 URL。站点配置见 [`src/data/site.ts`](src/data/site.ts)；部署见 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)。
 
 自定义域名时：改 `site`、去掉 `base`，并按文档更新链接前缀。
 

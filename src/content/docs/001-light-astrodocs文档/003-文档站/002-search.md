@@ -1,7 +1,6 @@
 ---
 title: 全文搜索
 description: Pagefind 索引与顶栏搜索
-order: 2
 ---
 
 ## 效果预览

@@ -1,14 +1,24 @@
 import { pinyin } from 'pinyin-pro';
 
+const ORDER_PREFIX = /^(\d{3})-(.+)$/;
+
+/** Parse `001-名称` → order + label; otherwise label is the raw segment. */
+export function stripOrderPrefix(segment: string): { order: number | null; label: string } {
+  const raw = segment.trim();
+  const match = raw.match(ORDER_PREFIX);
+  if (!match) return { order: null, label: raw };
+  return { order: Number(match[1]), label: match[2] };
+}
+
 /**
  * Convert a path segment (Chinese or mixed) to a stable ASCII slug.
- * Already-latin segments are normalized; Chinese becomes tone-less pinyin.
+ * Leading `NNN-` order prefixes are stripped before conversion.
  */
 export function toPinyinSlug(input: string): string {
-  const raw = input.trim();
-  if (!raw) return raw;
+  const { label } = stripOrderPrefix(input);
+  if (!label) return label;
 
-  const parts = pinyin(raw, {
+  const parts = pinyin(label, {
     toneType: 'none',
     type: 'array',
     nonZh: 'consecutive',
@@ -35,7 +45,7 @@ export function toPinyinPath(id: string): string {
 
 /**
  * Rewrite site-absolute `/docs/...` and `/products/...` paths so Chinese
- * (or mixed) segments become pinyin slugs. Other paths are unchanged.
+ * (or mixed) segments become pinyin slugs. `NNN-` prefixes are dropped from URLs.
  */
 export function toRoutablePath(pathname: string): string {
   if (!pathname.startsWith('/')) return pathname;

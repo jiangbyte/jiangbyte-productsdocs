@@ -1,7 +1,6 @@
 ---
 title: 产品矩阵
 description: products 集合与 docs 产品目录保持同步
-order: 1
 ---
 
 ## 列表页
@@ -22,10 +21,10 @@ order: 1
 
 | 磁盘目录 / 文件 | 构建后产品 id |
 |-----------------|----------------|
-| `docs/light-astrodocs文档/` + `products/light-astrodocs文档.md` | `light-astrodocs-wen-dang` |
-| `docs/demo文档/` + `products/demo文档.md` | `demo-wen-dang` |
+| `docs/001-light-astrodocs文档/` + `products/001-light-astrodocs文档.md` | `light-astrodocs-wen-dang` |
+| `docs/002-demo文档/` + `products/002-demo文档.md` | `demo-wen-dang` |
 
-新增产品时：先建同名的 docs 一级目录与 `products/<同名>.md`；路由 id 由目录名自动转拼音。
+新增产品时：docs 一级目录与 `products/` 下文件同名（都带 `NNN-`）；路由 id 去序号后转拼音。
 
 ## frontmatter 要点
 

@@ -1,7 +1,6 @@
 ---
 title: Markdown 测试
 description: 验证基础语法、Typora 图片路径、Mermaid 与 KaTeX
-order: 2
 ---
 
 本文用于验收 light-astrodocs 的 Markdown 渲染。搜索探针词：**LightMarkdownProbe**。
@@ -55,7 +54,7 @@ export function greet(name: string) {
 
 ### Typora `.assets` 资源夹
 
-![assets paste](./md-test.assets/paste.svg)
+![assets paste](./002-md-test.assets/paste.svg)
 
 ### 上级共享资源
 

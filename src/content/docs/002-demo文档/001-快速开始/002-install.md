@@ -1,7 +1,6 @@
 ---
 title: 安装与预览
 description: 示例产品的假想安装步骤
-order: 2
 ---
 
 ## 安装

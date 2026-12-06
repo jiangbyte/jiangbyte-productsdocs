@@ -1,7 +1,6 @@
 ---
 title: 更新日志
 description: light-astrodocs 版本记录
-order: 3
 ---
 
 ## v1.0
@@ -16,5 +15,5 @@ order: 3
 - 开源协议：MIT（见仓库 `LICENSE` 与文档「开源协议」）
 - 正文图片点击预览（缩放 / 拖拽 / 多图切换）
 - 可作为 `create astro --template jiangfolio/light-astrodocs` 模板
-- 磁盘可用中文目录，构建自动转拼音 URL；分组 `_meta.md` 固定标题与顺序
+- 磁盘可用中文目录 + `NNN-` 序号排序；构建去序号并转拼音 URL
 - GitHub Actions → GitHub Pages

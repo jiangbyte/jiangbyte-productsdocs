@@ -1,14 +1,13 @@
 ---
 title: 项目简介
 description: light-astrodocs 是什么、解决什么问题
-order: 1
 ---
 
 ## 项目定位
 
 **light-astrodocs** 是基于 Astro 的文档站：用 Content Collections 管理 Markdown，提供多栏文档布局、**多产品项目**导航、产品矩阵、首页配置、Pagefind 全文搜索与标准 HTTP 错误页。
 
-文档按「产品项目」分目录：本站自身文档在 `light-astrodocs文档/`，另附 `demo文档/` 示例产品用于演示产品轨切换（可删）。磁盘可用中文目录，构建后 URL 自动转拼音。改内容即可上线，不必先搭 CMS。
+文档按「产品项目」分目录：本站自身文档在 `001-light-astrodocs文档/`，另附 `002-demo文档/` 示例产品用于演示产品轨切换（可删）。磁盘可用中文目录，构建后 URL 自动转拼音。改内容即可上线，不必先搭 CMS。
 
 ## 界面一览
 

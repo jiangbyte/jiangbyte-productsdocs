@@ -1,7 +1,6 @@
 ---
 title: 用作 Astro 模板
 description: 用 create astro --template 从本仓库脚手架新项目
-order: 5
 ---
 
 ## 一键创建

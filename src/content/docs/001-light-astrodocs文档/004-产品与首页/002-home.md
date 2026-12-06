@@ -1,7 +1,6 @@
 ---
 title: 首页配置
 description: home 集合驱动英雄区与 features
-order: 2
 ---
 
 ## 效果预览

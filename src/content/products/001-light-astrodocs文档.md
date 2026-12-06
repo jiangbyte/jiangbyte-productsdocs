@@ -3,7 +3,6 @@ title: Light Astro Docs
 description: 本站自身产品文档：Astro 文档站能力、内容约定、布局、搜索与错误页。
 cover: https://picsum.photos/seed/light-astrodocs-product/960/540
 badge: 本站
-order: 1
 version: v1.0
 status: 稳定
 audience: 文档作者 / 站点维护者
@@ -29,7 +28,7 @@ actions:
 
 ## 概述
 
-**light-astrodocs** 是本仓库对应的产品项目，文档目录为 `src/content/docs/light-astrodocs文档/`，与「全部产品」中的本卡片一一对应。
+**light-astrodocs** 是本仓库对应的产品项目，文档目录为 `src/content/docs/001-light-astrodocs文档/`，与「全部产品」中的本卡片一一对应。
 
 ## 文档入口
 

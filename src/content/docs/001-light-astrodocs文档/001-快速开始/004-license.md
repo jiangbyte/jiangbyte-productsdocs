@@ -1,7 +1,6 @@
 ---
 title: 开源协议
 description: light-astrodocs 采用 MIT License
-order: 4
 ---
 
 ## 协议说明

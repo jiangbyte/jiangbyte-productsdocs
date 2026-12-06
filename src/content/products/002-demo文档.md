@@ -3,7 +3,6 @@ title: Demo
 description: 示例产品线，用于演示多产品文档轨与产品矩阵；正式上线前可删除。
 cover: https://picsum.photos/seed/light-demo-product/960/540
 badge: 示例
-order: 2
 version: demo
 status: 示例
 audience: 试用 / 演示
@@ -27,7 +26,7 @@ actions:
 
 ## 概述
 
-**demo** 是 light-astrodocs 自带的示例产品，文档目录为 `src/content/docs/demo文档/`，与本卡片同步。
+**demo** 是 light-astrodocs 自带的示例产品，文档目录为 `src/content/docs/002-demo文档/`，与本卡片同步。
 
 用于演示：
 
@@ -43,4 +42,4 @@ actions:
 
 ## 删除方式
 
-删除 `src/content/docs/demo文档/` 与 `src/content/products/demo文档.md` 后重新构建即可。
+删除 `src/content/docs/002-demo文档/` 与 `src/content/products/002-demo文档.md` 后重新构建即可。

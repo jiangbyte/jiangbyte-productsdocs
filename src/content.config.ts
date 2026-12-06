@@ -6,17 +6,14 @@ import { toPinyinPath } from './lib/slug';
 const docs = defineCollection({
   loader: glob({
     base: './src/content/docs',
-    // Pages only — group labels/order live in sibling `_meta.md` (not routed).
-    // Disk folders may be Chinese; ids / URLs are pinyin via generateId.
-    pattern: ['**/*.md', '!**/_meta.md', '!**/_assets/**'],
+    // Disk: `001-名称/` / `001-page.md` (Chinese OK). URL id: pinyin without NNN- prefix.
+    pattern: ['**/*.md', '!**/_assets/**'],
     generateId: ({ entry }) =>
       toPinyinPath(entry.replace(/\.[^.]+$/, '').replaceAll('\\', '/')),
   }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
-    /** Sort order within the group (stable; do not rely on folder name). */
-    order: z.number().default(0),
   }),
 });
 

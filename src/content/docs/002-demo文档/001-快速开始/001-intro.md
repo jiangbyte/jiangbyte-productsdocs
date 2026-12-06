@@ -1,7 +1,6 @@
 ---
 title: Demo 简介
 description: 示例产品文档，用于演示多产品文档轨
-order: 1
 ---
 
 ## 这是什么

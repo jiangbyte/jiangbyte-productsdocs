@@ -1,21 +1,20 @@
 ---
 title: 内容集合
 description: docs / products / home 三个集合怎么写
-order: 1
 ---
 
 ## 本地写作
 
-用 Typora 等编辑器直接打开 `src/content/` 维护文档。下图为编辑 `demo文档/快速开始/install.md` 的示例：
+用 Typora 等编辑器直接打开 `src/content/` 维护文档。下图为编辑 `002-demo文档/001-快速开始/002-install.md` 的示例：
 
 ![Typora 编辑 content 目录](../_assets/feature-markdown.png)
 
 ## docs
 
-- 磁盘路径可用中文：`src/content/docs/{产品}/{分组}/*.md`
-- 构建后 id / URL 自动拼音化（`generateId` + `pinyin-pro`）
-- 分组：`_meta.md` 写中文 `title` 与分组 `order`（不进入路由）
-- 页面 frontmatter：`title`、`description?`、`order`（组内排序）
+- 命名：`NNN-名称`（三位序号），磁盘可用中文
+- 排序：只看目录/文件名上的 `NNN`，无需 `_meta.md` / `order` 字段
+- 构建后 id / URL：去掉序号再拼音化（`generateId` + `pinyin-pro`）
+- 页面 frontmatter：`title`、`description?`
 - 正文支持 Markdown、Typora 图片路径、Mermaid、KaTeX
 
 ## products

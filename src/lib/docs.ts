@@ -1,7 +1,7 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { toPinyinPath, toPinyinSlug } from './slug';
+import { stripOrderPrefix, toPinyinPath, toPinyinSlug } from './slug';
 
 export type DocEntry = CollectionEntry<'docs'>;
 
@@ -23,25 +23,31 @@ export type DocsProductTree = DocsProduct & {
   groups: DocsNavGroup[];
 };
 
-type GroupMeta = { title: string; order: number };
-
 const DOCS_ROOT = path.join(process.cwd(), 'src/content/docs');
-
-const groupMetaCache = new Map<string, GroupMeta>();
 const fsNameCache = new Map<string, string | null>();
 
 function cacheKey(parent: string, id: string) {
   return `${parent}::${id}`;
 }
 
-/** Resolve a pinyin (or raw) id to the on-disk directory name (may be Chinese). */
+function orderOf(name: string): number {
+  return stripOrderPrefix(name).order ?? Number.MAX_SAFE_INTEGER;
+}
+
+function labelOf(name: string): string {
+  return stripOrderPrefix(name).label;
+}
+
+/** Match collection id (pinyin, no NNN-) to an on-disk directory name. */
 async function resolveFsName(parentDir: string, id: string): Promise<string | null> {
   const key = cacheKey(parentDir, id);
   if (fsNameCache.has(key)) return fsNameCache.get(key)!;
 
   try {
     const entries = await readdir(parentDir, { withFileTypes: true });
-    const dirs = entries.filter((d) => d.isDirectory() && !d.name.startsWith('_'));
+    const dirs = entries.filter(
+      (d) => d.isDirectory() && !d.name.startsWith('_') && !d.name.endsWith('.assets'),
+    );
     const hit =
       dirs.find((d) => d.name === id)?.name ??
       dirs.find((d) => toPinyinSlug(d.name) === id)?.name ??
@@ -54,46 +60,24 @@ async function resolveFsName(parentDir: string, id: string): Promise<string | nu
   }
 }
 
-async function loadGroupMeta(productId: string, groupId: string): Promise<GroupMeta> {
-  const key = `${productId}/${groupId}`;
-  const cached = groupMetaCache.get(key);
-  if (cached) return cached;
+/** Prefer Astro filePath; fall back to id. */
+function docFsParts(doc: DocEntry): { product?: string; group?: string; file?: string } {
+  const filePath = doc.filePath?.replaceAll('\\', '/');
+  if (!filePath) return {};
 
-  const productFs = await resolveFsName(DOCS_ROOT, productId);
-  const groupFs = productFs
-    ? await resolveFsName(path.join(DOCS_ROOT, productFs), groupId)
-    : null;
-
-  const fallback: GroupMeta = {
-    title: groupFs ?? groupId,
-    order: Number.MAX_SAFE_INTEGER,
-  };
-
-  if (!productFs || !groupFs) {
-    groupMetaCache.set(key, fallback);
-    return fallback;
-  }
-
-  const file = path.join(DOCS_ROOT, productFs, groupFs, '_meta.md');
-  try {
-    const raw = await readFile(file, 'utf8');
-    const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-    if (!match) {
-      groupMetaCache.set(key, fallback);
-      return fallback;
-    }
-    const title = match[1].match(/^(?:title)\s*:\s*(.+)$/m)?.[1]?.trim();
-    const orderRaw = match[1].match(/^(?:order)\s*:\s*(-?\d+)\s*$/m)?.[1];
-    const meta: GroupMeta = {
-      title: title || groupFs,
-      order: orderRaw != null ? Number(orderRaw) : Number.MAX_SAFE_INTEGER,
+  const normalized = filePath.replace(/^\.\//, '');
+  const marker = 'src/content/docs/';
+  const idx = normalized.indexOf(marker);
+  const rel = idx >= 0 ? normalized.slice(idx + marker.length) : normalized;
+  const parts = rel.split('/').filter(Boolean);
+  if (parts.length >= 3) {
+    return {
+      product: parts[0],
+      group: parts[1],
+      file: parts[parts.length - 1],
     };
-    groupMetaCache.set(key, meta);
-    return meta;
-  } catch {
-    groupMetaCache.set(key, fallback);
-    return fallback;
   }
+  return {};
 }
 
 export function parseDocPath(id: string) {
@@ -119,13 +103,22 @@ export async function getAllDocs() {
     .sort((a, b) => {
       const pathA = parseDocPath(a.id)!;
       const pathB = parseDocPath(b.id)!;
+      const fsA = docFsParts(a);
+      const fsB = docFsParts(b);
+      const productOrder =
+        orderOf(fsA.product ?? pathA.product) - orderOf(fsB.product ?? pathB.product);
+      if (productOrder) return productOrder;
       if (pathA.product !== pathB.product) {
         return pathA.product.localeCompare(pathB.product, 'en');
       }
+      const groupOrder = orderOf(fsA.group ?? pathA.group) - orderOf(fsB.group ?? pathB.group);
+      if (groupOrder) return groupOrder;
       if (pathA.group !== pathB.group) {
         return pathA.group.localeCompare(pathB.group, 'en');
       }
-      return a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'zh-CN');
+      const fileOrder = orderOf(fsA.file ?? pathA.file) - orderOf(fsB.file ?? pathB.file);
+      if (fileOrder) return fileOrder;
+      return a.data.title.localeCompare(b.data.title, 'zh-CN');
     });
 }
 
@@ -136,17 +129,21 @@ export async function buildNavGroups(docs: DocEntry[], productId: string): Promi
   for (const doc of productDocs) {
     const parsed = parseDocPath(doc.id);
     if (!parsed) continue;
-    const meta = await loadGroupMeta(parsed.product, parsed.group);
+    const fs = docFsParts(doc);
+    const groupOrder = orderOf(fs.group ?? parsed.group);
+    const groupTitle = labelOf(fs.group ?? parsed.group);
+    const pageOrder = orderOf(fs.file ?? `${parsed.file}.md`);
+
     const existing = groupMap.get(parsed.group) ?? {
       id: parsed.group,
-      title: meta.title,
-      order: meta.order,
+      title: groupTitle,
+      order: groupOrder,
       items: [],
     };
     existing.items.push({
       title: doc.data.title,
       slug: doc.id,
-      order: doc.data.order,
+      order: pageOrder,
     });
     groupMap.set(parsed.group, existing);
   }
@@ -175,7 +172,7 @@ export async function buildDocsProducts(docs: DocEntry[]): Promise<DocsProduct[]
   const productById = new Map(productEntries.map((p) => [p.id, p]));
 
   const products: DocsProduct[] = [];
-  for (const [id] of byProduct) {
+  for (const [id, productDocs] of byProduct) {
     const groups = await buildNavGroups(docs, id);
     const defaultDoc =
       groups.flatMap((g) => g.items).find((item) => item.slug.endsWith('/intro'))?.slug ??
@@ -183,10 +180,23 @@ export async function buildDocsProducts(docs: DocEntry[]): Promise<DocsProduct[]
     if (!defaultDoc) continue;
 
     const productEntry = productById.get(id);
+    const sampleFs = docFsParts(productDocs[0]!);
+    const fsOrder = orderOf(sampleFs.product ?? '');
+    const fileOrder = productEntry?.filePath
+      ? orderOf(path.basename(productEntry.filePath.replaceAll('\\', '/')))
+      : Number.MAX_SAFE_INTEGER;
+    // Prefer NNN- on disk; ignore schema default order: 0.
+    const order =
+      fsOrder !== Number.MAX_SAFE_INTEGER
+        ? fsOrder
+        : fileOrder !== Number.MAX_SAFE_INTEGER
+          ? fileOrder
+          : Number.MAX_SAFE_INTEGER;
+
     products.push({
       id,
-      label: productEntry?.data.title ?? id,
-      order: productEntry?.data.order ?? Number.MAX_SAFE_INTEGER,
+      label: productEntry?.data.title ?? labelOf(sampleFs.product ?? id),
+      order,
       defaultDoc,
     });
   }
@@ -216,46 +226,41 @@ export function getDocProductId(doc: DocEntry) {
   return parsed.product;
 }
 
-function productOrderKey(name: string, orderById: Map<string, number>) {
-  return orderById.get(toPinyinSlug(name)) ?? orderById.get(name) ?? Number.MAX_SAFE_INTEGER;
-}
-
 /** Fallback when content collection is temporarily empty (e.g. mid-sync in dev). */
 async function findDefaultDocFromFilesystem() {
   const productEntries = await getCollection('products').catch(() => []);
-  const orderById = new Map(productEntries.map((p) => [p.id, p.data.order]));
+  const orderById = new Map(
+    productEntries.map((p) => [p.id, orderOf(path.basename(p.filePath ?? p.id))]),
+  );
 
   const products = await readdir(DOCS_ROOT, { withFileTypes: true });
   const productDirs = products
     .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
     .sort(
       (a, b) =>
-        productOrderKey(a.name, orderById) - productOrderKey(b.name, orderById) ||
+        orderOf(a.name) - orderOf(b.name) ||
+        (orderById.get(toPinyinSlug(a.name)) ?? Number.MAX_SAFE_INTEGER) -
+          (orderById.get(toPinyinSlug(b.name)) ?? Number.MAX_SAFE_INTEGER) ||
         a.name.localeCompare(b.name, 'zh-CN'),
     );
 
   for (const product of productDirs) {
     const groups = await readdir(path.join(DOCS_ROOT, product.name), { withFileTypes: true });
-    const groupDirs = groups.filter(
-      (d) => d.isDirectory() && !d.name.startsWith('_') && !d.name.endsWith('.assets'),
-    );
+    const groupDirs = groups
+      .filter((d) => d.isDirectory() && !d.name.startsWith('_') && !d.name.endsWith('.assets'))
+      .sort((a, b) => orderOf(a.name) - orderOf(b.name) || a.name.localeCompare(b.name, 'zh-CN'));
 
-    const ranked: { name: string; order: number }[] = [];
     for (const group of groupDirs) {
-      const meta = await loadGroupMeta(toPinyinSlug(product.name), toPinyinSlug(group.name));
-      ranked.push({ name: group.name, order: meta.order });
-    }
-    ranked.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'zh-CN'));
-
-    for (const group of ranked) {
       const files = await readdir(path.join(DOCS_ROOT, product.name, group.name));
       const md = files
         .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
-        .sort((a, b) => {
-          if (a === 'intro.md') return -1;
-          if (b === 'intro.md') return 1;
-          return a.localeCompare(b, 'en');
-        });
+        .sort(
+          (a, b) =>
+            orderOf(a) - orderOf(b) ||
+            (labelOf(a) === 'intro.md' ? -1 : 0) ||
+            (labelOf(b) === 'intro.md' ? 1 : 0) ||
+            a.localeCompare(b, 'en'),
+        );
       if (md[0]) {
         return toPinyinPath(`${product.name}/${group.name}/${md[0].replace(/\.md$/, '')}`);
       }
@@ -273,7 +278,6 @@ export async function getDefaultDocPath() {
   return findDefaultDocFromFilesystem();
 }
 
-/** Normalize a docs content path: Chinese segments → pinyin slug path. */
 export function normalizeDocsId(id: string): string {
   return toPinyinPath(id);
 }
