@@ -18,18 +18,13 @@ meta:
     href: https://github.com/jiangfolio/M3u8Downloader
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/M3u8Downloader/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangfolio/M3u8Downloader
-    variant: secondary
+    variant: primary
     external: true
 ---
-
 ## 概述
 
 跨平台桌面端 m3u8 多线程下载器
 
-- 文档：[快速开始](/docs/M3u8Downloader/快速开始/intro)
 - 仓库：<https://github.com/jiangfolio/M3u8Downloader>

@@ -18,18 +18,13 @@ meta:
     href: https://github.com/jiangfolio/ResumeFloat
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/ResumeFloat/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangfolio/ResumeFloat
-    variant: secondary
+    variant: primary
     external: true
 ---
-
 ## 概述
 
 跨平台置顶悬浮简历速拷工具
 
-- 文档：[快速开始](/docs/ResumeFloat/快速开始/intro)
 - 仓库：<https://github.com/jiangfolio/ResumeFloat>

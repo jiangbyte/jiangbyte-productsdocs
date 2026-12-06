@@ -18,18 +18,13 @@ meta:
     href: https://github.com/jiangfolio/imgkit
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/imgkit/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangfolio/imgkit
-    variant: secondary
+    variant: primary
     external: true
 ---
-
 ## 概述
 
 即时、无落盘图像处理：Favicon / 压缩 / 缩放 / 格式转换，FastAPI + Vue3 单进程。
 
-- 文档：[快速开始](/docs/imgkit/快速开始/intro)
 - 仓库：<https://github.com/jiangfolio/imgkit>

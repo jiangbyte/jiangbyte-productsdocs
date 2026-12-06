@@ -3,16 +3,19 @@ import type { DocsNavGroup } from '../../lib/docs';
 import { withBase } from '../../lib/base';
 
 interface Props {
+  productId: string;
   groups: DocsNavGroup[];
   activeSlug: string;
 }
 
-const { groups, activeSlug } = Astro.props;
+const { productId, groups, activeSlug } = Astro.props;
 ---
 
 <aside
   class="docs-side-menu hidden h-full w-[220px] shrink-0 overflow-y-auto border-r border-[#f0f0f0] bg-white md:block"
   data-pagefind-ignore
+  data-product-id={productId}
+  transition:persist={`docs-side-menu-${productId}`}
 >
   <nav class="docs-side-nav py-3" aria-label="文档目录">
     {
@@ -23,6 +26,7 @@ const { groups, activeSlug } = Astro.props;
             <a
               href={encodeURI(withBase(`/docs/${item.slug}`))}
               class:list={['docs-nav-link', activeSlug === item.slug && 'is-active']}
+              data-doc-slug={item.slug}
             >
               {item.title}
             </a>

@@ -18,18 +18,13 @@ meta:
     href: https://github.com/jiangfolio/light-lke
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/light-lke/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangfolio/light-lke
-    variant: secondary
+    variant: primary
     external: true
 ---
-
 ## 概述
 
 LKE：大模型知识管理专家系统，基于 light-gozero
 
-- 文档：[快速开始](/docs/light-lke/快速开始/intro)
 - 仓库：<https://github.com/jiangfolio/light-lke>

@@ -18,18 +18,13 @@ meta:
     href: https://github.com/jiangbyte/WpfTemplate
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/WpfTemplate/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangbyte/WpfTemplate
-    variant: secondary
+    variant: primary
     external: true
 ---
-
 ## 概述
 
 开箱即用的 WPF 桌面脚手架
 
-- 文档：[快速开始](/docs/WpfTemplate/快速开始/intro)
 - 仓库：<https://github.com/jiangbyte/WpfTemplate>

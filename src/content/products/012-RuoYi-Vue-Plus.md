@@ -18,18 +18,13 @@ meta:
     href: https://github.com/jiangbyte/RuoYi-Vue-Plus
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/RuoYi-Vue-Plus/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangbyte/RuoYi-Vue-Plus
-    variant: secondary
+    variant: primary
     external: true
 ---
-
 ## 概述
 
 dromara/RuoYi-Vue-Plus 的同步 Fork，配套定制前端 plus-ui，定期对齐上游 6.X。
 
-- 文档：[快速开始](/docs/RuoYi-Vue-Plus/快速开始/intro)
 - 仓库：<https://github.com/jiangbyte/RuoYi-Vue-Plus>

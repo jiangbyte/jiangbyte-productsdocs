@@ -18,18 +18,13 @@ meta:
     href: https://github.com/jiangfolio/AgentDeck
     external: true
 actions:
-  - label: 阅读文档
-    href: /docs/AgentDeck/快速开始/intro
-    variant: primary
   - label: GitHub
     href: https://github.com/jiangfolio/AgentDeck
-    variant: secondary
+    variant: primary
     external: true
 ---
-
 ## 概述
 
 跨平台基础设施管理面板：主机、进程、任务、终端、磁盘与防火墙，Gin + SQLite + Vue3 单可执行文件。
 
-- 文档：[快速开始](/docs/AgentDeck/快速开始/intro)
 - 仓库：<https://github.com/jiangfolio/AgentDeck>
