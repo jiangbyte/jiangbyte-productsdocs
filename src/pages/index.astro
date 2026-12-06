@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/icons/Icon.astro';
@@ -82,11 +83,11 @@ const hasBody = Boolean(home.body?.trim());
               style={`--home-reveal-delay: ${0.08 + index * 0.12}s`}
             >
               <div class="home-feature-media">
-                <img
-                  src={feature.image.src}
+                <Image
+                  src={feature.image}
                   alt={feature.imageAlt ?? feature.title}
-                  width={feature.image.width}
-                  height={feature.image.height}
+                  widths={[640, 960, 1280]}
+                  sizes="(max-width: 900px) 100vw, 560px"
                   loading="lazy"
                   decoding="async"
                 />
