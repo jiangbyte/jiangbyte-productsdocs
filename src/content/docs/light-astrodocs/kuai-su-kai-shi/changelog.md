@@ -16,4 +16,5 @@ order: 3
 - 开源协议：MIT（见仓库 `LICENSE` 与文档「开源协议」）
 - 正文图片点击预览（缩放 / 拖拽 / 多图切换）
 - 可作为 `create astro --template jiangfolio/light-astrodocs` 模板
-- GitHub Actions → GitHub Pages（`withastro/action`）
+- 文档路径拼音化；分组 `_meta.md` 固定中文标题与顺序
+- GitHub Actions → GitHub Pages

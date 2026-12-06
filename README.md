@@ -29,7 +29,7 @@ npm create astro@latest -- --template jiangfolio/light-astrodocs
 pnpm create astro@latest -- --template jiangfolio/light-astrodocs
 ```
 
-也可在 GitHub 仓库页点击 **Use this template**。说明见文档：[用作 Astro 模板](https://jiangfolio.github.io/light-astrodocs/docs/light-astrodocs文档/快速开始/template/)。
+也可在 GitHub 仓库页点击 **Use this template**。说明见文档：[用作 Astro 模板](https://jiangfolio.github.io/light-astrodocs/docs/light-astrodocs/kuai-su-kai-shi/template/)。
 
 ## 界面预览
 
@@ -108,11 +108,11 @@ http://127.0.0.1:4321/light-astrodocs/
 | `pnpm build` | 静态构建（含 Pagefind 索引） |
 | `pnpm preview` | 预览构建产物 |
 
-- 本站文档：`/light-astrodocs/docs/light-astrodocs文档/...`
-- Demo 产品（可删）：`/light-astrodocs/docs/demo文档/...`
-- 部署说明：文档「[部署到 GitHub Pages](https://jiangfolio.github.io/light-astrodocs/docs/light-astrodocs文档/文档站/deploy/)」
+- 本站文档：`/light-astrodocs/docs/light-astrodocs/kuai-su-kai-shi/intro/`
+- Demo 产品（可删）：`/light-astrodocs/docs/demo/kuai-su-kai-shi/intro/`
+- 部署说明：文档「[部署到 GitHub Pages](https://jiangfolio.github.io/light-astrodocs/docs/light-astrodocs/wen-dang-zhan/deploy/)」
 
-文档导航由目录结构自动生成（无 `_meta.json`）。站点配置见 [`src/data/site.ts`](src/data/site.ts)；部署见 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)。
+文档路径为拼音 / 英文 ASCII；分组中文名与顺序写在各分组 `_meta.md`，页面顺序用 frontmatter `order`。站点配置见 [`src/data/site.ts`](src/data/site.ts)；部署见 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)。
 
 自定义域名时：改 `site`、去掉 `base`，并按文档更新链接前缀。
 

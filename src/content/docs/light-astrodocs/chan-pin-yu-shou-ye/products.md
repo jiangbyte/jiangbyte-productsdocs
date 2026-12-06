@@ -1,7 +1,7 @@
 ---
 title: 产品矩阵
 description: products 集合与 docs 产品目录保持同步
-order: 30
+order: 1
 ---
 
 ## 列表页
@@ -22,8 +22,8 @@ order: 30
 
 | 产品 id | 文档目录 | 产品文件 |
 |---------|----------|----------|
-| `light-astrodocs文档` | `docs/light-astrodocs文档/` | `products/light-astrodocs文档.md` |
-| `demo文档` | `docs/demo文档/` | `products/demo文档.md` |
+| `light-astrodocs` | `docs/light-astrodocs/` | `products/light-astrodocs.md` |
+| `demo` | `docs/demo/` | `products/demo.md` |
 
 新增产品时：先建 docs 产品目录，再补同名 `products/<id>.md`。
 
@@ -34,7 +34,7 @@ order: 30
 - `version` / `status` / `audience`：基础元信息
 - `price`：价格展示文案（如 `免费`、`¥9,999 起`）
 - `pricing`：收费方案（如 `开源免费 · 企业订阅`）
-- `license` / `licenseUrl`：协议名称与可选链接（本站为 `MIT` → [开源协议](/docs/light-astrodocs文档/快速开始/license)）
+- `license` / `licenseUrl`：协议名称与可选链接（本站为 `MIT` → [开源协议](/docs/light-astrodocs/kuai-su-kai-shi/license)）
 - `meta`：额外键值行（`label` / `value` / 可选 `href`）
 - `actions`：详情页按钮（建议包含该产品的文档入口）
 

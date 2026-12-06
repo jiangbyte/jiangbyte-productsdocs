@@ -36,12 +36,12 @@ export const headerLinks: HeaderNavLink[] = [
     key: 'quick-links',
     label: '链接',
     items: [
-      { label: '项目简介', href: '/docs/light-astrodocs文档/快速开始/intro' },
-      { label: '用作模板', href: '/docs/light-astrodocs文档/快速开始/template' },
-      { label: 'GitHub Pages', href: '/docs/light-astrodocs文档/文档站/deploy' },
-      { label: '开源协议 (MIT)', href: '/docs/light-astrodocs文档/快速开始/license' },
-      { label: 'Markdown 测试页', href: '/docs/light-astrodocs文档/内容编写/md-test' },
-      { label: 'Demo 产品文档', href: '/docs/demo文档/快速开始/intro' },
+      { label: '项目简介', href: '/docs/light-astrodocs/kuai-su-kai-shi/intro' },
+      { label: '用作模板', href: '/docs/light-astrodocs/kuai-su-kai-shi/template' },
+      { label: 'GitHub Pages', href: '/docs/light-astrodocs/wen-dang-zhan/deploy' },
+      { label: '开源协议 (MIT)', href: '/docs/light-astrodocs/kuai-su-kai-shi/license' },
+      { label: 'Markdown 测试页', href: '/docs/light-astrodocs/nei-rong-bian-xie/md-test' },
+      { label: 'Demo 产品文档', href: '/docs/demo/kuai-su-kai-shi/intro' },
     ],
   },
   {
@@ -49,7 +49,7 @@ export const headerLinks: HeaderNavLink[] = [
     label: '版本',
     items: [
       { label: 'v1.0（当前）', href: '/docs' },
-      { label: '更新日志', href: '/docs/light-astrodocs文档/快速开始/changelog' },
+      { label: '更新日志', href: '/docs/light-astrodocs/kuai-su-kai-shi/changelog' },
     ],
   },
 ];

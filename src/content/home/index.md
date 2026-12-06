@@ -4,7 +4,7 @@ headline: Astro 文档站
 description: light-astrodocs 用 Markdown 管理文档、产品矩阵与首页，配套全文搜索与标准错误页，改内容即可上线。
 actions:
   - label: 立即阅读
-    href: /docs/light-astrodocs文档/快速开始/intro
+    href: /docs/light-astrodocs/kuai-su-kai-shi/intro
     variant: primary
     icon: docs
   - label: 全部产品
@@ -18,7 +18,7 @@ actions:
     external: true
 features:
   - title: 多产品文档布局
-    description: 左侧产品轨切换 demo文档 / light-astrodocs文档，侧栏、正文与本页目录一体。
+    description: 左侧产品轨切换 demo / light-astrodocs，侧栏、正文与本页目录一体。
     image: ./assets/feature-docs.png
     imageAlt: 文档站多产品布局截图（Demo 简介）
   - title: 产品与文档同源

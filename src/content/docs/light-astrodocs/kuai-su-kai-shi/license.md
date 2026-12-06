@@ -21,10 +21,10 @@ order: 4
 
 ```yaml
 license: MIT
-licenseUrl: /docs/light-astrodocs文档/快速开始/license
+licenseUrl: /docs/light-astrodocs/kuai-su-kai-shi/license
 ```
 
-未填写时该行不显示。详见 [产品矩阵](/docs/light-astrodocs文档/产品与首页/products)。
+未填写时该行不显示。详见 [产品矩阵](/docs/light-astrodocs/chan-pin-yu-shou-ye/products)。
 
 ## 第三方依赖
 

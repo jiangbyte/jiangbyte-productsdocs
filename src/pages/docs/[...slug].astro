@@ -22,9 +22,9 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const docs = await getAllDocs();
 const products = await buildDocsProducts(docs);
-const productTrees = buildDocsProductTrees(docs, products);
+const productTrees = await buildDocsProductTrees(docs, products);
 const product = getDocProductId(entry);
-const groups = buildNavGroups(docs, product);
+const groups = await buildNavGroups(docs, product);
 
 const updatedAt = resolveDocUpdatedAt(entry.filePath);
 const updatedLabel = updatedAt ? formatDocUpdatedAt(updatedAt) : null;

@@ -5,13 +5,14 @@ import { z } from 'astro/zod';
 const docs = defineCollection({
   loader: glob({
     base: './src/content/docs',
-    pattern: '**/*.md',
-    // Keep real directory casing so product/group labels match folder names
+    // Pages only — group labels/order live in sibling `_meta.md` (not routed).
+    pattern: ['**/*.md', '!**/_meta.md', '!**/_assets/**'],
     generateId: ({ entry }) => entry.replace(/\.[^.]+$/, '').replaceAll('\\', '/'),
   }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
+    /** Sort order within the group (stable; do not rely on folder name). */
     order: z.number().default(0),
   }),
 });

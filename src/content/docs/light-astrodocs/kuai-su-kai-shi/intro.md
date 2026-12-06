@@ -8,7 +8,7 @@ order: 1
 
 **light-astrodocs** 是基于 Astro 的文档站：用 Content Collections 管理 Markdown，提供多栏文档布局、**多产品项目**导航、产品矩阵、首页配置、Pagefind 全文搜索与标准 HTTP 错误页。
 
-文档按「产品项目」分目录：本站自身文档在 `light-astrodocs文档/`，另附 `demo文档/` 示例产品用于演示产品轨切换（可删）。改内容即可上线，不必先搭 CMS。
+文档按「产品项目」分目录：本站自身文档在 `light-astrodocs/`，另附 `demo/` 示例产品用于演示产品轨切换（可删）。改内容即可上线，不必先搭 CMS。
 
 ## 界面一览
 
@@ -28,13 +28,13 @@ order: 1
 - Mermaid / KaTeX（可选增强）
 - Typora 常见相对图片路径
 - 统一错误页：404 / 403 / 500 / 502 / 503
-- 开源协议：[MIT License](/docs/light-astrodocs文档/快速开始/license)
+- 开源协议：[MIT License](/docs/light-astrodocs/kuai-su-kai-shi/license)
 
 ## 下一步
 
-- 了解 [目录结构](/docs/light-astrodocs文档/快速开始/structure)
-- 阅读 [开源协议](/docs/light-astrodocs文档/快速开始/license)
-- 用本仓库 [作为 Astro 模板](/docs/light-astrodocs文档/快速开始/template)
-- 配置 [GitHub Pages 部署](/docs/light-astrodocs文档/文档站/deploy)
-- 阅读 [内容集合说明](/docs/light-astrodocs文档/内容编写/collections)
-- 打开 [Markdown 测试页](/docs/light-astrodocs文档/内容编写/md-test) 验收渲染
+- 了解 [目录结构](/docs/light-astrodocs/kuai-su-kai-shi/structure)
+- 阅读 [开源协议](/docs/light-astrodocs/kuai-su-kai-shi/license)
+- 用本仓库 [作为 Astro 模板](/docs/light-astrodocs/kuai-su-kai-shi/template)
+- 配置 [GitHub Pages 部署](/docs/light-astrodocs/wen-dang-zhan/deploy)
+- 阅读 [内容集合说明](/docs/light-astrodocs/nei-rong-bian-xie/collections)
+- 打开 [Markdown 测试页](/docs/light-astrodocs/nei-rong-bian-xie/md-test) 验收渲染
