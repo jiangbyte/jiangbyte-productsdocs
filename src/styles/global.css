@@ -9,15 +9,35 @@
   --light-text-secondary: #595959;
 }
 
-html,
+html {
+  height: 100%;
+  background: #fff;
+}
+
 body {
   margin: 0;
   min-height: 100%;
+  min-height: 100vh;
   color: var(--light-text);
   background: #fff;
   font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   scrollbar-width: thin;
   scrollbar-color: #c7c7c7 transparent;
+}
+
+/* Short pages: keep footer at the bottom, white fill (docs shell excluded) */
+body:not(:has(.docs-shell)) {
+  display: flex;
+  flex-direction: column;
+}
+
+body:not(:has(.docs-shell)) > main {
+  flex: 1 0 auto;
+}
+
+body:not(:has(.docs-shell)) .site-footer-compact {
+  margin-top: auto;
+  flex-shrink: 0;
 }
 
 * {
@@ -1815,13 +1835,7 @@ body:has(.home-page.is-no-features) .site-footer-compact {
   width: 100%;
   max-width: 72rem;
   margin: 0 auto;
-  padding: 2rem 1rem 3.5rem;
-}
-
-@media (min-width: 768px) {
-  .home-features {
-    padding: 2.5rem 1.5rem 4rem;
-  }
+  padding: 2.5rem 1.5rem 4rem;
 }
 
 .home-feature {
@@ -1870,19 +1884,54 @@ body:has(.home-page.is-no-features) .site-footer-compact {
   overflow: hidden;
   border: 1px solid #f0f0f0;
   border-radius: 12px;
-  background: #f5f5f5;
+  background: #fff;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
 .home-feature-media img {
   display: block;
-  height: 280px;
   width: auto;
+  height: auto;
   max-width: 100%;
+  max-height: 280px;
 }
 
 .home-feature-copy {
   max-width: 28rem;
+}
+
+/* Small screens: feature media full-bleed, no side gutters */
+@media (max-width: 767px) {
+  .home-features {
+    padding: 2rem 0 3.5rem;
+  }
+
+  .home-feature {
+    gap: 1.25rem;
+  }
+
+  .home-feature + .home-feature {
+    margin-top: 3rem;
+  }
+
+  .home-feature-media {
+    width: 100%;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+  }
+
+  .home-feature-media img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .home-feature-copy {
+    padding: 0 1rem;
+  }
 }
 
 .home-feature-title {
