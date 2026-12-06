@@ -16,12 +16,14 @@ const showRail = products.length > 1;
     <aside
       class="docs-product-rail hidden h-full w-[180px] shrink-0 overflow-y-auto border-r border-[#f0f0f0] bg-white lg:block"
       data-pagefind-ignore
+      transition:persist="docs-product-rail"
     >
       <nav class="docs-rail-nav py-3" aria-label="产品文档">
         {products.map((product) => (
           <a
             href={encodeURI(withBase(`/docs/${product.defaultDoc}`))}
             class:list={['docs-rail-link', activeProduct === product.id && 'is-active']}
+            data-product-id={product.id}
           >
             {product.label}
           </a>

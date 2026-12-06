@@ -55,7 +55,7 @@ const trees =
 
   <div class="docs-shell flex h-[calc(100vh-3.5rem)] w-full overflow-hidden">
     <DocsProductRail products={products} activeProduct={product} />
-    <DocsSideMenu groups={groups} activeSlug={activeSlug} />
+    <DocsSideMenu productId={product} groups={groups} activeSlug={activeSlug} />
 
     <main class="docs-content-scroll min-w-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6 md:px-8 md:py-8" data-pagefind-body>
       <article class="prose-docs w-full">
@@ -71,6 +71,54 @@ const trees =
   <CodeCopy />
   <BackToTop />
 </BaseLayout>
+
+<script>
+  function normalizePath(pathname: string) {
+    try {
+      return decodeURI(pathname).replace(/\/+$/, '') || '/';
+    } catch {
+      return pathname.replace(/\/+$/, '') || '/';
+    }
+  }
+
+  function pathMatchesHref(pathname: string, href: string | null) {
+    if (!href || href.startsWith('#')) return false;
+    try {
+      const url = new URL(href, location.origin);
+      return normalizePath(url.pathname) === normalizePath(pathname);
+    } catch {
+      return false;
+    }
+  }
+
+  /** Persist keeps old DOM; sync active classes from the current URL. */
+  function syncDocsNavActive() {
+    const path = normalizePath(location.pathname);
+
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.docs-nav-link')) {
+      const slug = link.dataset.docSlug;
+      const active = slug
+        ? path.endsWith(`/${slug}`) || path.includes(`/${slug}/`)
+        : pathMatchesHref(path, link.getAttribute('href'));
+      link.classList.toggle('is-active', active);
+    }
+
+    const activeNav = document.querySelector<HTMLAnchorElement>('.docs-nav-link.is-active');
+    const activeProductFromSlug = activeNav?.dataset.docSlug?.split('/')[0];
+
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.docs-rail-link')) {
+      const productId = link.dataset.productId;
+      const active = productId
+        ? productId === activeProductFromSlug || path.includes(`/docs/${productId}/`) || path.endsWith(`/docs/${productId}`)
+        : pathMatchesHref(path, link.getAttribute('href'));
+      link.classList.toggle('is-active', active);
+    }
+  }
+
+  syncDocsNavActive();
+  document.addEventListener('astro:after-swap', syncDocsNavActive);
+  document.addEventListener('astro:page-load', syncDocsNavActive);
+</script>
 
 <style>
   :global(body:has(.docs-shell)) {
