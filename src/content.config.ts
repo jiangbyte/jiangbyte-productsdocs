@@ -1,13 +1,16 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { toPinyinPath } from './lib/slug';
 
 const docs = defineCollection({
   loader: glob({
     base: './src/content/docs',
     // Pages only — group labels/order live in sibling `_meta.md` (not routed).
+    // Disk folders may be Chinese; ids / URLs are pinyin via generateId.
     pattern: ['**/*.md', '!**/_meta.md', '!**/_assets/**'],
-    generateId: ({ entry }) => entry.replace(/\.[^.]+$/, '').replaceAll('\\', '/'),
+    generateId: ({ entry }) =>
+      toPinyinPath(entry.replace(/\.[^.]+$/, '').replaceAll('\\', '/')),
   }),
   schema: z.object({
     title: z.string(),
@@ -21,7 +24,8 @@ const products = defineCollection({
   loader: glob({
     base: './src/content/products',
     pattern: '**/*.md',
-    generateId: ({ entry }) => entry.replace(/\.[^.]+$/, '').replaceAll('\\', '/'),
+    generateId: ({ entry }) =>
+      toPinyinPath(entry.replace(/\.[^.]+$/, '').replaceAll('\\', '/')),
   }),
   schema: z.object({
     title: z.string(),

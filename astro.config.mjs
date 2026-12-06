@@ -6,19 +6,25 @@ import pagefind from 'astro-pagefind';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import rehypeMermaid from 'rehype-mermaid';
+import { toRoutablePath } from './src/lib/slug.ts';
 
 /** GitHub Pages project site: https://jiangfolio.github.io/light-astrodocs/ */
 const SITE = 'https://jiangfolio.github.io';
 const BASE = '/light-astrodocs';
 
-/** Prefix root-absolute href/src in Markdown for `base`. */
+/** Pinyin-normalize /docs|/products, then prefix with `base`. */
 function rehypePrefixBase(base) {
   const prefix = base.replace(/\/$/, '');
   const rewrite = (url) => {
     if (typeof url !== 'string' || !url.startsWith('/') || url.startsWith('//')) return url;
-    if (!prefix) return url;
-    if (url === prefix || url.startsWith(`${prefix}/`)) return url;
-    return `${prefix}${url}`;
+    let next = toRoutablePath(url);
+    if (prefix && (next === prefix || next.startsWith(`${prefix}/`))) {
+      const local = next.slice(prefix.length) || '/';
+      next = `${prefix}${toRoutablePath(local)}`;
+      return next;
+    }
+    if (!prefix) return next;
+    return `${prefix}${next}`;
   };
   const walk = (node) => {
     if (!node || typeof node !== 'object') return;

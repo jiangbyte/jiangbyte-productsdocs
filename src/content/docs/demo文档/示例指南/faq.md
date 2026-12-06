@@ -14,4 +14,4 @@ order: 2
 
 ## 如何删除 demo？
 
-删除 `src/content/docs/demo/` 后重新构建；若只剩一个产品，产品轨会自动隐藏。
+删除 `src/content/docs/demo文档/` 后重新构建；若只剩一个产品，产品轨会自动隐藏。

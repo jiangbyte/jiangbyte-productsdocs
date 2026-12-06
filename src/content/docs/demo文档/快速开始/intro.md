@@ -18,5 +18,5 @@ order: 1
 
 ## 相关
 
-- 回到本站文档：[light-astrodocs 项目简介](/docs/light-astrodocs/kuai-su-kai-shi/intro)
-- 目录约定：[目录结构](/docs/light-astrodocs/kuai-su-kai-shi/structure)
+- 回到本站文档：[light-astrodocs 项目简介](/docs/light-astrodocs文档/快速开始/intro)
+- 目录约定：[目录结构](/docs/light-astrodocs文档/快速开始/structure)

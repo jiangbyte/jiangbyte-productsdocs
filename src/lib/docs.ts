@@ -28,18 +28,53 @@ type GroupMeta = { title: string; order: number };
 const DOCS_ROOT = path.join(process.cwd(), 'src/content/docs');
 
 const groupMetaCache = new Map<string, GroupMeta>();
+const fsNameCache = new Map<string, string | null>();
 
-function groupMetaKey(product: string, group: string) {
-  return `${product}/${group}`;
+function cacheKey(parent: string, id: string) {
+  return `${parent}::${id}`;
 }
 
-async function loadGroupMeta(product: string, group: string): Promise<GroupMeta> {
-  const key = groupMetaKey(product, group);
+/** Resolve a pinyin (or raw) id to the on-disk directory name (may be Chinese). */
+async function resolveFsName(parentDir: string, id: string): Promise<string | null> {
+  const key = cacheKey(parentDir, id);
+  if (fsNameCache.has(key)) return fsNameCache.get(key)!;
+
+  try {
+    const entries = await readdir(parentDir, { withFileTypes: true });
+    const dirs = entries.filter((d) => d.isDirectory() && !d.name.startsWith('_'));
+    const hit =
+      dirs.find((d) => d.name === id)?.name ??
+      dirs.find((d) => toPinyinSlug(d.name) === id)?.name ??
+      null;
+    fsNameCache.set(key, hit);
+    return hit;
+  } catch {
+    fsNameCache.set(key, null);
+    return null;
+  }
+}
+
+async function loadGroupMeta(productId: string, groupId: string): Promise<GroupMeta> {
+  const key = `${productId}/${groupId}`;
   const cached = groupMetaCache.get(key);
   if (cached) return cached;
 
-  const fallback: GroupMeta = { title: group, order: Number.MAX_SAFE_INTEGER };
-  const file = path.join(DOCS_ROOT, product, group, '_meta.md');
+  const productFs = await resolveFsName(DOCS_ROOT, productId);
+  const groupFs = productFs
+    ? await resolveFsName(path.join(DOCS_ROOT, productFs), groupId)
+    : null;
+
+  const fallback: GroupMeta = {
+    title: groupFs ?? groupId,
+    order: Number.MAX_SAFE_INTEGER,
+  };
+
+  if (!productFs || !groupFs) {
+    groupMetaCache.set(key, fallback);
+    return fallback;
+  }
+
+  const file = path.join(DOCS_ROOT, productFs, groupFs, '_meta.md');
   try {
     const raw = await readFile(file, 'utf8');
     const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -50,7 +85,7 @@ async function loadGroupMeta(product: string, group: string): Promise<GroupMeta>
     const title = match[1].match(/^(?:title)\s*:\s*(.+)$/m)?.[1]?.trim();
     const orderRaw = match[1].match(/^(?:order)\s*:\s*(-?\d+)\s*$/m)?.[1];
     const meta: GroupMeta = {
-      title: title || group,
+      title: title || groupFs,
       order: orderRaw != null ? Number(orderRaw) : Number.MAX_SAFE_INTEGER,
     };
     groupMetaCache.set(key, meta);
@@ -181,6 +216,10 @@ export function getDocProductId(doc: DocEntry) {
   return parsed.product;
 }
 
+function productOrderKey(name: string, orderById: Map<string, number>) {
+  return orderById.get(toPinyinSlug(name)) ?? orderById.get(name) ?? Number.MAX_SAFE_INTEGER;
+}
+
 /** Fallback when content collection is temporarily empty (e.g. mid-sync in dev). */
 async function findDefaultDocFromFilesystem() {
   const productEntries = await getCollection('products').catch(() => []);
@@ -191,24 +230,22 @@ async function findDefaultDocFromFilesystem() {
     .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
     .sort(
       (a, b) =>
-        (orderById.get(a.name) ?? Number.MAX_SAFE_INTEGER) -
-          (orderById.get(b.name) ?? Number.MAX_SAFE_INTEGER) ||
-        a.name.localeCompare(b.name, 'en'),
+        productOrderKey(a.name, orderById) - productOrderKey(b.name, orderById) ||
+        a.name.localeCompare(b.name, 'zh-CN'),
     );
 
   for (const product of productDirs) {
     const groups = await readdir(path.join(DOCS_ROOT, product.name), { withFileTypes: true });
-    const groupDirs = groups
-      .filter((d) => d.isDirectory() && !d.name.startsWith('_') && !d.name.endsWith('.assets'))
-      .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    const groupDirs = groups.filter(
+      (d) => d.isDirectory() && !d.name.startsWith('_') && !d.name.endsWith('.assets'),
+    );
 
-    // Prefer group with lowest _meta.order
     const ranked: { name: string; order: number }[] = [];
     for (const group of groupDirs) {
-      const meta = await loadGroupMeta(product.name, group.name);
+      const meta = await loadGroupMeta(toPinyinSlug(product.name), toPinyinSlug(group.name));
       ranked.push({ name: group.name, order: meta.order });
     }
-    ranked.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'en'));
+    ranked.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'zh-CN'));
 
     for (const group of ranked) {
       const files = await readdir(path.join(DOCS_ROOT, product.name, group.name));
@@ -220,7 +257,7 @@ async function findDefaultDocFromFilesystem() {
           return a.localeCompare(b, 'en');
         });
       if (md[0]) {
-        return `${product.name}/${group.name}/${md[0].replace(/\.md$/, '')}`;
+        return toPinyinPath(`${product.name}/${group.name}/${md[0].replace(/\.md$/, '')}`);
       }
     }
   }

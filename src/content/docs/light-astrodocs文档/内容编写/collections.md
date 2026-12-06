@@ -6,13 +6,14 @@ order: 1
 
 ## 本地写作
 
-用 Typora 等编辑器直接打开 `src/content/` 维护文档。下图为编辑 `demo/kuai-su-kai-shi/install.md` 的示例：
+用 Typora 等编辑器直接打开 `src/content/` 维护文档。下图为编辑 `demo文档/快速开始/install.md` 的示例：
 
 ![Typora 编辑 content 目录](../_assets/feature-markdown.png)
 
 ## docs
 
-- 路径：`src/content/docs/{product}/{group}/*.md`（拼音 / 英文路径）
+- 磁盘路径可用中文：`src/content/docs/{产品}/{分组}/*.md`
+- 构建后 id / URL 自动拼音化（`generateId` + `pinyin-pro`）
 - 分组：`_meta.md` 写中文 `title` 与分组 `order`（不进入路由）
 - 页面 frontmatter：`title`、`description?`、`order`（组内排序）
 - 正文支持 Markdown、Typora 图片路径、Mermaid、KaTeX

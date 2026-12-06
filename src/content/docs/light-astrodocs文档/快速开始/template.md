@@ -39,4 +39,4 @@ pnpm dev
 3. 若部署到**自定义域名根路径**，去掉 `astro.config.mjs` 中的 `base`，并改 `site` 为你的域名
 4. 若继续用 **GitHub Pages 项目页**，保留 `site` / `base`，只把仓库名对应的 `base` 改成你的仓库名
 
-详见 [部署到 GitHub Pages](/docs/light-astrodocs/wen-dang-zhan/deploy)。
+详见 [部署到 GitHub Pages](/docs/light-astrodocs文档/文档站/deploy)。

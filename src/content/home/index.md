@@ -4,7 +4,7 @@ headline: Astro 文档站
 description: light-astrodocs 用 Markdown 管理文档、产品矩阵与首页，配套全文搜索与标准错误页，改内容即可上线。
 actions:
   - label: 立即阅读
-    href: /docs/light-astrodocs/kuai-su-kai-shi/intro
+    href: /docs/light-astrodocs文档/快速开始/intro
     variant: primary
     icon: docs
   - label: 全部产品

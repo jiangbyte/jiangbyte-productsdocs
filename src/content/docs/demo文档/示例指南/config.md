@@ -29,4 +29,4 @@ export default {
 
 ## 注意
 
-本页内容为演示数据，部署正式站点前可删除整个 `src/content/docs/demo/` 目录。
+本页内容为演示数据，部署正式站点前可删除整个 `src/content/docs/demo文档/` 目录。

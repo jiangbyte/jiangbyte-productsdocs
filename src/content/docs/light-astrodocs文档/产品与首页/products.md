@@ -20,12 +20,12 @@ order: 1
 
 「全部产品」中的每张卡片应对应 `src/content/docs/` 下的一个一级**产品项目**目录。本仓库约定：
 
-| 产品 id | 文档目录 | 产品文件 |
-|---------|----------|----------|
-| `light-astrodocs` | `docs/light-astrodocs/` | `products/light-astrodocs.md` |
-| `demo` | `docs/demo/` | `products/demo.md` |
+| 磁盘目录 / 文件 | 构建后产品 id |
+|-----------------|----------------|
+| `docs/light-astrodocs文档/` + `products/light-astrodocs文档.md` | `light-astrodocs-wen-dang` |
+| `docs/demo文档/` + `products/demo文档.md` | `demo-wen-dang` |
 
-新增产品时：先建 docs 产品目录，再补同名 `products/<id>.md`。
+新增产品时：先建同名的 docs 一级目录与 `products/<同名>.md`；路由 id 由目录名自动转拼音。
 
 ## frontmatter 要点
 
@@ -34,7 +34,7 @@ order: 1
 - `version` / `status` / `audience`：基础元信息
 - `price`：价格展示文案（如 `免费`、`¥9,999 起`）
 - `pricing`：收费方案（如 `开源免费 · 企业订阅`）
-- `license` / `licenseUrl`：协议名称与可选链接（本站为 `MIT` → [开源协议](/docs/light-astrodocs/kuai-su-kai-shi/license)）
+- `license` / `licenseUrl`：协议名称与可选链接（本站为 `MIT` → [开源协议](/docs/light-astrodocs文档/快速开始/license)）
 - `meta`：额外键值行（`label` / `value` / 可选 `href`）
 - `actions`：详情页按钮（建议包含该产品的文档入口）
 

@@ -23,4 +23,4 @@ app.start();
 
 ## 下一步
 
-继续阅读 [配置说明](/docs/demo/shi-li-zhi-nan/config)。
+继续阅读 [配置说明](/docs/demo文档/示例指南/config)。

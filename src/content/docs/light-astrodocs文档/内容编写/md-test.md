@@ -8,7 +8,7 @@ order: 2
 
 ## 基础语法
 
-这是一段普通段落，包含 **加粗**、*斜体* 与 [站内链接](/docs/light-astrodocs/kuai-su-kai-shi/intro)。
+这是一段普通段落，包含 **加粗**、*斜体* 与 [站内链接](/docs/light-astrodocs文档/快速开始/intro)。
 
 ### 列表
 

@@ -32,3 +32,25 @@ export function toPinyinPath(id: string): string {
     .map((segment) => toPinyinSlug(segment))
     .join('/');
 }
+
+/**
+ * Rewrite site-absolute `/docs/...` and `/products/...` paths so Chinese
+ * (or mixed) segments become pinyin slugs. Other paths are unchanged.
+ */
+export function toRoutablePath(pathname: string): string {
+  if (!pathname.startsWith('/')) return pathname;
+
+  const hashIndex = pathname.indexOf('#');
+  const hash = hashIndex >= 0 ? pathname.slice(hashIndex) : '';
+  const pathOnly = hashIndex >= 0 ? pathname.slice(0, hashIndex) : pathname;
+
+  const parts = pathOnly.split('/');
+  const root = parts[1];
+  if (root !== 'docs' && root !== 'products') {
+    return pathname;
+  }
+
+  const rest = parts.slice(2).filter(Boolean).map((segment) => toPinyinSlug(segment));
+  const trailing = pathOnly.endsWith('/') && rest.length > 0 ? '/' : '';
+  return `/${root}${rest.length ? `/${rest.join('/')}` : ''}${trailing}${hash}`;
+}

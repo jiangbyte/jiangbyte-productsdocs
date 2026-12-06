@@ -28,13 +28,13 @@ order: 1
 - Mermaid / KaTeX（可选增强）
 - Typora 常见相对图片路径
 - 统一错误页：404 / 403 / 500 / 502 / 503
-- 开源协议：[MIT License](/docs/light-astrodocs/kuai-su-kai-shi/license)
+- 开源协议：[MIT License](/docs/light-astrodocs文档/快速开始/license)
 
 ## 下一步
 
-- 了解 [目录结构](/docs/light-astrodocs/kuai-su-kai-shi/structure)
-- 阅读 [开源协议](/docs/light-astrodocs/kuai-su-kai-shi/license)
-- 用本仓库 [作为 Astro 模板](/docs/light-astrodocs/kuai-su-kai-shi/template)
-- 配置 [GitHub Pages 部署](/docs/light-astrodocs/wen-dang-zhan/deploy)
-- 阅读 [内容集合说明](/docs/light-astrodocs/nei-rong-bian-xie/collections)
-- 打开 [Markdown 测试页](/docs/light-astrodocs/nei-rong-bian-xie/md-test) 验收渲染
+- 了解 [目录结构](/docs/light-astrodocs文档/快速开始/structure)
+- 阅读 [开源协议](/docs/light-astrodocs文档/快速开始/license)
+- 用本仓库 [作为 Astro 模板](/docs/light-astrodocs文档/快速开始/template)
+- 配置 [GitHub Pages 部署](/docs/light-astrodocs文档/文档站/deploy)
+- 阅读 [内容集合说明](/docs/light-astrodocs文档/内容编写/collections)
+- 打开 [Markdown 测试页](/docs/light-astrodocs文档/内容编写/md-test) 验收渲染

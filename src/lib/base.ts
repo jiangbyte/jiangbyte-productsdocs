@@ -1,5 +1,9 @@
+import { toRoutablePath } from './slug';
+
 /**
  * Prefix an absolute site path with Astro `base` (e.g. `/light-astrodocs`).
+ * `/docs` and `/products` segments are pinyin-normalized first so Chinese
+ * authoring paths work in Markdown / site config.
  * External URLs, hashes, and mailto stay unchanged.
  */
 export function withBase(path: string): string {
@@ -16,8 +20,17 @@ export function withBase(path: string): string {
   }
 
   const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
-  if (!path.startsWith('/')) return `${base}/${path}`;
-  if (!base) return path;
-  if (path === base || path.startsWith(`${base}/`)) return path;
-  return `${base}${path}`;
+  let local = path;
+
+  if (base && (local === base || local.startsWith(`${base}/`))) {
+    local = local.slice(base.length) || '/';
+  }
+  if (!local.startsWith('/')) {
+    local = `/${local}`;
+  }
+
+  local = toRoutablePath(local);
+
+  if (!base) return local;
+  return local === '/' ? `${base}/` : `${base}${local}`;
 }
