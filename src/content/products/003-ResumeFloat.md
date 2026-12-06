@@ -25,14 +25,48 @@ actions:
     external: true
 ---
 
-## 概述
+## 简介
 
-面试 / 投递时把常用简历片段置顶悬浮、一键复制。默认 Compact 视图：标签 + 内容预览 +「复制」；可切换编辑模式增删条目。
+面试 / 投递时把常用简历片段置顶悬浮、一键复制。默认「标签 + 复制」Compact 视图，可切换编辑；每条内容由可动态组合的块构成，数据落本地 SQLite，支持导出与导入。
 
-每条内容由可动态组合的块构成：纯文本 · Markdown（编辑 / 预览）· 富文本（TipTap）· 图片。复制时按块顺序拼装写入剪贴板。
+## 功能特性
 
-数据落本地 SQLite（`items` / `blocks`），图片资源在应用配置目录；支持导出 / 导入 `resume.db` + `assets/`。深色 / 浅色主题本地记住。
+| 模块 | 说明 |
+| --- | --- |
+| 置顶悬浮 | 无边框窗口默认 always-on-top，可拖拽标题栏移动 |
+| Compact 视图 | 条目列表：标签 + 内容预览（超长省略）+「复制」；按块顺序拼装写入剪贴板 |
+| 主题 | 深色 / 浅色切换，本地记住偏好 |
+| 编辑模式 | 增删条目；块类型可动态添加、排序、删除 |
+| 内容块 | 纯文本 · Markdown（编辑 / 预览）· 富文本（TipTap）· 图片 |
+| 本地持久化 | SQLite（`items` / `blocks`）；图片资源存应用配置目录 `assets/` |
+| 导出 / 导入 | 导出 `resume.db` + `assets/`；导入前确认覆盖本地数据 |
 
-技术栈：Tauri 2 · React 19 · TypeScript · Ant Design · SQLite。跨 Windows / macOS / Linux。
+## 技术栈
+
+| 层级 | 技术 |
+| --- | --- |
+| 桌面壳 | Tauri 2 |
+| 前端 | React 19 · TypeScript · Vite · Ant Design（全局无圆角） |
+| 富文本 / Markdown | TipTap · react-markdown · marked |
+| 持久化 | `@tauri-apps/plugin-sql`（SQLite） |
+| 其他插件 | clipboard-manager · dialog · fs |
+
+## 工程结构
+
+```text
+src/                 React UI（Compact / Edit / blocks）
+src-tauri/           插件、migrations、导入导出与资源命令
+```
+
+## 快速开始
+
+需要 Node（pnpm）、Rust / Cargo；Linux 另装 Tauri 系统依赖。
+
+```bash
+git clone git@github.com:jiangfolio/ResumeFloat.git
+cd ResumeFloat
+pnpm install
+pnpm tauri dev
+```
 
 - 仓库：<https://github.com/jiangfolio/ResumeFloat>

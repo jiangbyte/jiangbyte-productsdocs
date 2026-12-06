@@ -25,16 +25,64 @@ actions:
     external: true
 ---
 
-## 概述
+## 简介
 
-本地或内网随手起一个图像小工具：上传即处理、结果先预览再下载，全程内存、不写磁盘、不需要账号。
+本地或内网随手起一个图像小工具：上传即处理、结果先预览再下载，全程内存、不写磁盘、不需要账号。FastAPI + Vue3 单进程托管页面与 API。
 
-**基础处理**：Favicon 包（ICO + 多尺寸 PNG + apple-touch-icon + `site.webmanifest` → ZIP）；压缩（可调质量 / 格式 / 最长边，默认剥 EXIF）；缩放（`contain` / `cover` / `stretch`）；格式转换（WebP / JPEG / PNG）。
+## 功能特性
 
-**图像组合**：多图水平 / 垂直拼接；九宫格导出 ZIP；中位切分取主色（HEX / RGB / 占比）。
+### 基础处理
 
-**码生成与扫描**：二维码 / 条形码生成；浏览器本地扫码（ZXing，支持上传或摄像头）。
+- **Favicon 包**：ICO（16/32/48）+ 多尺寸 PNG + apple-touch-icon + `site.webmanifest` → ZIP
+- **压缩**：可调 `quality` / 输出格式 / 最长边；默认剥离 EXIF
+- **缩放**：最长边或宽×高；`contain` / `cover` / `stretch`
+- **格式转换**：WebP / JPEG / PNG（JPEG 透明区域铺白底）
 
-技术栈：Python · FastAPI · Uvicorn · Pillow · Vue 3 · Ant Design Vue。单进程 `make run` 构建前端并由 Uvicorn 一并托管。
+### 图像组合
+
+- **拼接**：多图水平 / 垂直；排序、边距、间距、对齐、背景色（最多 20 张）
+- **九宫格**：可配行列（2–6），余数像素归入右下侧格子 → ZIP
+- **取色**：中位切分量化提取主色（2–16 色），返回 HEX / RGB / 占比
+
+### 码生成与扫描
+
+- **二维码生成**：文本 / URL；模块大小、边框、容错级别（L/M/Q/H）
+- **条形码生成**：Code128 / Code39 / EAN-13 / EAN-8 / UPC-A / ISBN-13
+- **扫二维码 / 扫条形码**：浏览器本地解码（ZXing）；支持上传图片或摄像头
+
+### 产品形态
+
+- **先预览再下载**：图像结果可预览；ZIP 可展开包内缩略图后再下载
+- **单进程**：`make run` 构建前端并由 Uvicorn 一并托管
+- **无登录无落盘**：上传与结果只在内存中流转
+
+## 技术栈
+
+| 层 | 选型 |
+|----|------|
+| API | Python · FastAPI · Uvicorn · Pillow · qrcode · python-barcode |
+| 前端 | Vue 3 · Vite · TypeScript · Ant Design Vue · ZXing · JSZip |
+| 部署 | 单进程静态挂载（`app/static`）· Docker |
+
+## 工程结构
+
+```text
+app/                 FastAPI 入口、API、内存处理服务、静态托管
+web/                 Vue3 源码
+docs/screenshots/    README 截图
+Makefile             install / build / run
+Dockerfile           多阶段镜像
+```
+
+## 快速开始
+
+```bash
+git clone git@github.com:jiangfolio/imgkit.git
+cd imgkit
+make install
+make run
+```
+
+浏览器打开 http://127.0.0.1:8787/ 。也可 `docker compose up --build`。
 
 - 仓库：<https://github.com/jiangfolio/imgkit>
