@@ -18,7 +18,7 @@ actions:
     external: true
 features:
   - title: 项目矩阵
-    description: 免费 / 收费角标区分，卡片直达文档与 GitHub。
+    description: 按品类分组，免费 / 收费角标区分，卡片直达文档与 GitHub。
     image: ./assets/feature-products.png
     imageAlt: 项目矩阵
   - title: 多项目文档

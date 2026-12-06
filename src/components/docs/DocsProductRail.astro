@@ -21,7 +21,7 @@ const showRail = products.length > 1;
       <nav class="docs-rail-nav py-3" aria-label="项目文档">
         {products.map((product) => (
           <a
-            href={encodeURI(withBase(`/docs/${product.defaultDoc}`))}
+            href={encodeURI(withBase(`/docs/${product.id}`))}
             class:list={['docs-rail-link', activeProduct === product.id && 'is-active']}
             data-product-id={product.id}
           >

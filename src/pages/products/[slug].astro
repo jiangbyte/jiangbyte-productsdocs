@@ -19,6 +19,8 @@ const {
   description,
   cover,
   badge,
+  tags,
+  group,
   actions,
   version,
   status,
@@ -35,13 +37,17 @@ type InfoRow = {
   value: string;
   href?: string;
   external?: boolean;
+  tag?: 'price' | 'version';
 };
 
+const cardTags = tags.slice(0, 3);
+
 const infoRows: InfoRow[] = [
-  version ? { label: '版本', value: version } : null,
+  group ? { label: '分组', value: group } : null,
+  version ? { label: '版本', value: version, tag: 'version' } : null,
   status ? { label: '状态', value: status } : null,
   audience ? { label: '受众', value: audience } : null,
-  price ? { label: '价格', value: price } : null,
+  price ? { label: '价格', value: price, tag: 'price' } : null,
   pricing ? { label: '收费方案', value: pricing } : null,
   license
     ? {
@@ -63,20 +69,27 @@ const hasToc = headings.some((item) => item.depth >= 2 && item.depth <= 3);
       <a class="product-back" href={withBase('/products')}>← 全部项目</a>
 
       <div class:list={['product-detail-layout', hasToc && 'has-toc']}>
-        <article class="prose-docs product-detail-body">
-          <Content />
-        </article>
-
-        {hasToc ? <DocsAnchor headings={headings} class="product-docs-anchor" /> : null}
-
         <aside class="product-aside" data-pagefind-ignore>
           <div class="product-info-card">
             <div class="product-info-cover">
               <img src={cover} alt="" width="720" height="405" decoding="async" />
               {badge ? <span class="product-ribbon">{badge}</span> : null}
+              {(price || version) && (
+                <div class="product-card-cover-tags">
+                  {price ? <span class="product-card-tag is-price">{price}</span> : null}
+                  {version ? <span class="product-card-tag is-version">{version}</span> : null}
+                </div>
+              )}
             </div>
             <div class="product-info-body">
               <h1 class="product-detail-title">{title}</h1>
+              {cardTags.length > 0 ? (
+                <div class="product-card-tags product-info-tags">
+                  {cardTags.map((tag) => (
+                    <span class="product-card-desc-tag">{tag}</span>
+                  ))}
+                </div>
+              ) : null}
               <p class="product-detail-summary">{description}</p>
 
               {
@@ -95,6 +108,8 @@ const hasToc = headings.some((item) => item.depth >= 2 && item.depth <= 3);
                             >
                               {row.value}
                             </a>
+                          ) : row.tag ? (
+                            <span class={`product-card-tag is-${row.tag}`}>{row.value}</span>
                           ) : (
                             row.value
                           )}
@@ -133,6 +148,12 @@ const hasToc = headings.some((item) => item.depth >= 2 && item.depth <= 3);
             </div>
           </div>
         </aside>
+
+        <article class="prose-docs product-detail-body">
+          <Content />
+        </article>
+
+        {hasToc ? <DocsAnchor headings={headings} class="product-docs-anchor" /> : null}
       </div>
     </div>
   </main>

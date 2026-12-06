@@ -3,6 +3,12 @@ title: "ai-skills"
 description: "个人 AI Agent skills / rules 配置仓：Cursor · Claude · Codex，路径与本机配置同构。"
 cover: /images/covers/ai-skills.png
 badge: "免费"
+tags:
+  - AI
+  - Skills
+  - Rules
+group: "文档与配置"
+groupOrder: 4
 order: 12
 status: "开源"
 audience: "开发者"

@@ -31,6 +31,13 @@ const products = defineCollection({
     /** Cover image URL (remote placeholder or CDN). */
     cover: z.string().min(1),
     badge: z.string().optional(),
+    /** Card tags above description; max 3. Omit or empty to hide. */
+    tags: z.array(z.string().min(1)).max(3).default([]),
+    /** Products list group title (e.g. 文档平台). Omit for ungrouped. */
+    group: z.string().optional(),
+    /** Sort key among groups (lower first). */
+    groupOrder: z.number().default(100),
+    /** Optional explicit order within a group; file `NNN-` usually wins. */
     order: z.number().default(0),
     version: z.string().optional(),
     status: z.string().optional(),

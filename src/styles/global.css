@@ -936,6 +936,32 @@ body.mobile-menu-open {
   scrollbar-gutter: stable;
 }
 
+.docs-content-scroll {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.docs-content-scroll > .prose-docs {
+  flex: 1 0 auto;
+}
+
+.docs-content-scroll.is-empty > .prose-docs {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(28rem, calc(100vh - 3.5rem - 8rem));
+}
+
+.docs-pick-hint {
+  margin: 0;
+  color: #8c8c8c;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
 /* Product rail + side nav: full-bleed active bg, locked geometry */
 .docs-rail-nav,
 .docs-side-nav {
@@ -1214,11 +1240,27 @@ body.docs-toc-open {
   }
 }
 
-/* Products: card matrix + detail */
+/* Products: grouped card matrix + detail */
+.product-group {
+  margin-bottom: 2.5rem;
+}
+
+.product-group:last-child {
+  margin-bottom: 0;
+}
+
+.product-group-title {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #262626;
+}
+
 .product-grid {
   display: grid;
   gap: 1rem;
   grid-template-columns: 1fr;
+  align-items: stretch;
 }
 
 @media (min-width: 640px) {
@@ -1311,12 +1353,77 @@ body.docs-toc-open {
   padding: 1.25rem 1.35rem;
 }
 
+.product-card-cover-tags {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-width: calc(100% - 3.5rem);
+  pointer-events: none;
+}
+
+.product-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+
+.product-card-tag.is-price {
+  background: rgba(22, 119, 255, 0.92);
+  color: #fff;
+}
+
+.product-card-tag.is-version {
+  background: rgba(255, 255, 255, 0.92);
+  color: #262626;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
 .product-card-title {
-  margin: 0 0 0.75rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+  margin: 0 0 0.55rem;
+  min-height: 1.35em;
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.35;
   color: #1f1f1f;
+}
+
+.product-card-tags {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.55rem;
+  overflow: hidden;
+}
+
+.product-card-desc-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.08rem 0.4rem;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+  background: #fafafa;
+  color: #595959;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 .product-card-desc {
@@ -1325,9 +1432,27 @@ body.docs-toc-open {
   color: #595959;
   font-size: 0.875rem;
   line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* With tags: 2 lines; without tags: allow 3 lines */
+.product-card-desc.is-clamped-2 {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  min-height: calc(0.875rem * 1.6 * 2);
+}
+
+.product-card-desc.is-clamped-3 {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  min-height: calc(0.875rem * 1.6 * 3);
 }
 
 .product-card-cta {
+  margin-top: auto;
   color: #1677ff;
   font-size: 0.875rem;
   line-height: 1;
@@ -1373,32 +1498,22 @@ body.docs-toc-open {
   align-items: start;
 }
 
-.product-aside {
-  order: -1;
-}
-
 .product-detail-layout > .docs-toc-chrome {
   display: none;
 }
 
 @media (min-width: 1280px) {
+  /* card | body ; with TOC: card | body | toc */
   .product-detail-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(22rem, 26rem);
+    grid-template-columns: minmax(20rem, 24rem) minmax(0, 1fr);
     gap: 1.5rem 2rem;
   }
 
   .product-detail-layout.has-toc {
-    grid-template-columns: minmax(0, 1fr) 220px minmax(20rem, 24rem);
-  }
-
-  .product-aside {
-    order: 0;
-    position: sticky;
-    top: 4.5rem;
+    grid-template-columns: minmax(20rem, 24rem) minmax(0, 1fr) 220px;
   }
 
   .product-docs-anchor {
-    order: 0;
     position: sticky;
     top: 4.5rem;
     align-self: start;
@@ -1437,6 +1552,10 @@ body.docs-toc-open {
   line-height: 1.35;
 }
 
+.product-info-tags {
+  margin: 0 0 0.55rem;
+}
+
 .product-detail-summary {
   margin: 0 0 0.85rem;
   color: #595959;
@@ -1471,6 +1590,10 @@ body.docs-toc-open {
   margin: 0;
   color: #1f1f1f;
   word-break: break-word;
+}
+
+.product-info-row .product-card-tag {
+  backdrop-filter: none;
 }
 
 .product-info-link {

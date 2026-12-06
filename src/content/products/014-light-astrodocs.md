@@ -3,6 +3,12 @@ title: "light-astrodocs"
 description: "基于 Astro 的文档站脚手架：多项目文档、产品矩阵、Pagefind 搜索，可作 Astro 模板。"
 cover: /images/covers/light-astrodocs.png
 badge: "免费"
+tags:
+  - Astro
+  - 文档站
+  - 模板
+group: "文档与配置"
+groupOrder: 4
 order: 9
 status: "开源"
 audience: "开发者"
