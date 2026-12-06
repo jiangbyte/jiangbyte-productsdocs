@@ -1,43 +1,109 @@
 ---
-import { getCollection } from 'astro:content';
+import path from 'node:path';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { withBase } from '../../lib/base';
+import { stripOrderPrefix } from '../../lib/slug';
 
-const products = (await getCollection('products')).sort(
-  (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'zh-CN'),
+type ProductEntry = CollectionEntry<'products'>;
+
+function fileOrder(entry: ProductEntry) {
+  const base = path.basename(entry.filePath?.replaceAll('\\', '/') ?? entry.id);
+  return stripOrderPrefix(base).order ?? Number.MAX_SAFE_INTEGER;
+}
+
+function sortProducts(a: ProductEntry, b: ProductEntry) {
+  const byFile = fileOrder(a) - fileOrder(b);
+  if (byFile) return byFile;
+  const byOrder = a.data.order - b.data.order;
+  if (byOrder) return byOrder;
+  return a.data.title.localeCompare(b.data.title, 'zh-CN');
+}
+
+const products = (await getCollection('products')).sort(sortProducts);
+
+type ProductGroup = {
+  title: string;
+  order: number;
+  items: ProductEntry[];
+};
+
+const groupMap = new Map<string, ProductGroup>();
+for (const product of products) {
+  const title = product.data.group?.trim() || '其他';
+  const existing = groupMap.get(title) ?? {
+    title,
+    order: product.data.groupOrder,
+    items: [],
+  };
+  existing.order = Math.min(existing.order, product.data.groupOrder);
+  existing.items.push(product);
+  groupMap.set(title, existing);
+}
+
+const groups = [...groupMap.values()].sort(
+  (a, b) => a.order - b.order || a.title.localeCompare(b.title, 'zh-CN'),
 );
 ---
 
-<BaseLayout title="全部产品" description="与文档产品项目同步的产品矩阵" activeNav="products">
+<BaseLayout title="全部产品" description="按分组展示的产品矩阵；可与 docs 产品目录同步" activeNav="products">
   <main class="product-list w-full px-4 py-12 md:px-6">
-    <h1 class="mb-2 text-3xl font-bold">全部产品</h1>
-    <p class="mb-8 text-[#595959]">与 docs 一级产品目录同步：当前为 light-astrodocs 与 demo，点击卡片查看详情与文档入口。</p>
+    <h1 class="mb-10 text-3xl font-bold">全部产品</h1>
 
-    <div class="product-grid">
-      {
-        products.map((product) => (
-          <a class="product-card" href={withBase(`/products/${product.id}`)}>
-            <div class="product-card-cover">
-              <img
-                src={product.data.cover}
-                alt={product.data.title}
-                width="960"
-                height="540"
-                loading="lazy"
-                decoding="async"
-              />
-              {product.data.badge ? (
-                <span class="product-ribbon">{product.data.badge}</span>
-              ) : null}
-            </div>
-            <div class="product-card-body">
-              <h2 class="product-card-title">{product.data.title}</h2>
-              <p class="product-card-desc">{product.data.description}</p>
-              <span class="product-card-cta">查看详情</span>
-            </div>
-          </a>
-        ))
-      }
-    </div>
+    {
+      groups.map((group) => (
+        <section class="product-group">
+          <h2 class="product-group-title">{group.title}</h2>
+          <div class="product-grid">
+            {group.items.map((product) => (
+              <a class="product-card" href={withBase(`/products/${product.id}`)}>
+                <div class="product-card-cover">
+                  <img
+                    src={product.data.cover}
+                    alt={product.data.title}
+                    width="960"
+                    height="540"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  {product.data.badge ? (
+                    <span class="product-ribbon">{product.data.badge}</span>
+                  ) : null}
+                  {(product.data.price || product.data.version) && (
+                    <div class="product-card-cover-tags">
+                      {product.data.price ? (
+                        <span class="product-card-tag is-price">{product.data.price}</span>
+                      ) : null}
+                      {product.data.version ? (
+                        <span class="product-card-tag is-version">{product.data.version}</span>
+                      ) : null}
+                    </div>
+                  )}
+                </div>
+                <div class="product-card-body">
+                  <h3 class="product-card-title">{product.data.title}</h3>
+                  {product.data.tags.length > 0 ? (
+                    <div class="product-card-tags">
+                      {product.data.tags.slice(0, 3).map((tag) => (
+                        <span class="product-card-desc-tag">{tag}</span>
+                      ))}
+                    </div>
+                  ) : null}
+                  <p
+                    class:list={[
+                      'product-card-desc',
+                      product.data.tags.length > 0 ? 'is-clamped-2' : 'is-clamped-3',
+                    ]}
+                  >
+                    {product.data.description}
+                  </p>
+                  <span class="product-card-cta">查看详情</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
   </main>
 </BaseLayout>

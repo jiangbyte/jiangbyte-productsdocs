@@ -57,12 +57,18 @@ const trees =
     <DocsProductRail products={products} activeProduct={product} />
     <DocsSideMenu productId={product} groups={groups} activeSlug={activeSlug} />
 
-    <main class="docs-content-scroll min-w-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6 md:px-8 md:py-8" data-pagefind-body>
+    <main
+      class:list={[
+        'docs-content-scroll min-w-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6 md:px-8 md:py-8',
+        !activeSlug && 'is-empty',
+      ]}
+      data-pagefind-body
+    >
       <article class="prose-docs w-full">
-        <h1>{title}</h1>
+        {activeSlug ? <h1>{title}</h1> : null}
         <slot />
       </article>
-      <DocsPageMeta updatedLabel={updatedLabel} editUrl={editUrl} />
+      {activeSlug ? <DocsPageMeta updatedLabel={updatedLabel} editUrl={editUrl} /> : null}
       <SiteFooter />
     </main>
 
@@ -94,23 +100,29 @@ const trees =
   /** Persist keeps old DOM; sync active classes from the current URL. */
   function syncDocsNavActive() {
     const path = normalizePath(location.pathname);
+    const railLinks = [
+      ...document.querySelectorAll<HTMLAnchorElement>('.docs-rail-link'),
+    ];
 
     for (const link of document.querySelectorAll<HTMLAnchorElement>('.docs-nav-link')) {
       const slug = link.dataset.docSlug;
       const active = slug
-        ? path.endsWith(`/${slug}`) || path.includes(`/${slug}/`)
+        ? path.endsWith(`/docs/${slug}`) || path.includes(`/docs/${slug}/`)
         : pathMatchesHref(path, link.getAttribute('href'));
       link.classList.toggle('is-active', active);
     }
 
-    const activeNav = document.querySelector<HTMLAnchorElement>('.docs-nav-link.is-active');
-    const activeProductFromSlug = activeNav?.dataset.docSlug?.split('/')[0];
-
-    for (const link of document.querySelectorAll<HTMLAnchorElement>('.docs-rail-link')) {
+    for (const link of railLinks) {
       const productId = link.dataset.productId;
-      const active = productId
-        ? productId === activeProductFromSlug || path.includes(`/docs/${productId}/`) || path.endsWith(`/docs/${productId}`)
-        : pathMatchesHref(path, link.getAttribute('href'));
+      let active = false;
+      if (productId) {
+        // `/docs` lands on the first product; otherwise match product id in the path.
+        active = path.endsWith('/docs')
+          ? link === railLinks[0]
+          : path.includes(`/docs/${productId}/`) || path.endsWith(`/docs/${productId}`);
+      } else {
+        active = pathMatchesHref(path, link.getAttribute('href'));
+      }
       link.classList.toggle('is-active', active);
     }
   }

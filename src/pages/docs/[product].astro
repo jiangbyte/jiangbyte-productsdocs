@@ -1,0 +1,37 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import {
+  buildDocsProducts,
+  buildDocsProductTrees,
+  buildNavGroups,
+  getAllDocs,
+} from '../../lib/docs';
+
+export async function getStaticPaths() {
+  const docs = await getAllDocs();
+  const products = await buildDocsProducts(docs);
+  return products.map((product) => ({
+    params: { product: product.id },
+    props: { productId: product.id, productLabel: product.label },
+  }));
+}
+
+const { productId, productLabel } = Astro.props;
+const docs = await getAllDocs();
+const products = await buildDocsProducts(docs);
+const productTrees = await buildDocsProductTrees(docs, products);
+const groups = await buildNavGroups(docs, productId);
+---
+
+<DocsLayout
+  title={productLabel}
+  description={`${productLabel} 文档`}
+  product={productId}
+  activeSlug=""
+  products={products}
+  productTrees={productTrees}
+  groups={groups}
+  headings={[]}
+>
+  <p class="docs-pick-hint">请从左侧目录选择文档。</p>
+</DocsLayout>
