@@ -7,8 +7,8 @@ tags:
   - Astro
   - 文档站
   - 模板
-group: "文档与配置"
-groupOrder: 4
+group: "Light 底座"
+groupOrder: 3
 order: 9
 status: "开源"
 audience: "开发者"
