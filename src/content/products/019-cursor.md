@@ -1,14 +1,14 @@
 ---
 title: ".cursor"
-description: "个人 Cursor Agent 的 rules / skills 配置仓：与项目内 .cursor/ 同构，推荐 Git 子模块挂载复用。"
+description: "项目级 Cursor Agent 规则配置仓：core / backend / frontend 始终生效，security 按任务触发，通过 Git 子模块统一复用。"
 cover: /images/covers/cursor.png
-badge: "免费"
+badge: ""
 tags:
   - Cursor
   - Rules
   - 子模块
-group: "文档与配置"
-groupOrder: 4
+group: "AI工具"
+groupOrder: 0
 order: 12
 status: "开源"
 audience: "开发者"
@@ -32,9 +32,9 @@ actions:
 
 ## 简介
 
-个人 Cursor Agent 的 rules / skills 配置仓库。仓库根目录即业务项目里的 `.cursor/`（路径同构），推荐以 **Git 子模块** 挂到多个仓库，统一维护规则并按提交 SHA 锁定版本。
+项目级 **Cursor Agent 规则配置仓库**。仓库根目录与业务项目内的 `.cursor/` 同构，推荐作为 Git 子模块挂载；规则集中维护，并按子模块提交 SHA 锁定版本。
 
-原 `ai-skills`（多工具 skills 仓）已收敛为 Cursor-only，仓库现名为 [jiangbyte/.cursor](https://github.com/jiangbyte/.cursor)。
+规则按领域拆分，既方便针对前后端和安全要求单独维护，也方便代码审查时定位具体变更。原 `ai-skills` 多工具仓库已收敛为 Cursor-only。
 
 ## 工程结构
 
@@ -49,17 +49,6 @@ actions:
 └── skills/              # Agent Skills（*/SKILL.md，按需添加）
 ```
 
-挂载后目标项目形如：
-
-```text
-your-project/
-├── .gitmodules
-├── .cursor/             # 子模块 → jiangbyte/.cursor
-│   ├── rules/
-│   └── skills/
-└── ...
-```
-
 ## 规则分区
 
 | 分区 | 路径 | 生效 | 说明 |
@@ -68,35 +57,38 @@ your-project/
 | core | `rules/core/` | 始终 | 中文注释、改动范围与复用纪律 |
 | backend | `rules/backend/` | 始终 | API、数据库、防御式、日志、写安全 |
 | frontend | `rules/frontend/` | 始终 | TypeScript / Vue / React |
-| security | `rules/security/` | 智能触发 | 并发、竞态、越权、渗透、常见 Web |
+| security | `rules/security/` | 按任务 | 并发、竞态、越权、渗透、常见 Web |
 | skills | `skills/` | 按 skill | 每个 skill 一个目录，内含 `SKILL.md` |
 
 ## 作为 Git 子模块使用
 
-在业务仓库根目录（路径必须是 `.cursor`）：
+在业务仓库根目录执行（路径必须是 `.cursor`）：
 
 ```bash
 git submodule add git@github.com:jiangbyte/.cursor.git .cursor
-git add .gitmodules .cursor
-git commit -m "Add .cursor rules as submodule"
 ```
 
-克隆已带子模块的项目：
+HTTPS：
 
 ```bash
-git clone --recurse-submodules git@github.com:<org>/<repo>.git
-# 或
-git submodule update --init --recursive
+git submodule add https://github.com/jiangbyte/.cursor.git .cursor
 ```
 
-跟随规则升级：
+已有项目拉取：
+
+```bash
+git submodule update --init --recursive .cursor
+```
+
+更新子模块到远端最新：
 
 ```bash
 git submodule update --remote --merge .cursor
-git add .cursor
-git commit -m "Bump .cursor submodule"
 ```
+
+若项目内已有非空 `.cursor/`，需要先备份或移走原内容，否则 Git 会拒绝挂载。父仓库何时提交 `.gitmodules` 和子模块指针，按项目现有 Git 流程处理。
 
 ## 链接
 
 - 仓库：<https://github.com/jiangbyte/.cursor>
+- 同系列：[.codex](https://github.com/jiangbyte/.codex) · [.claude](https://github.com/jiangbyte/.claude)

@@ -68,8 +68,8 @@ const showGroupTitles =
                     loading="lazy"
                     decoding="async"
                   />
-                  {product.data.badge ? (
-                    <span class="product-ribbon">{product.data.badge}</span>
+                  {product.data.badge?.trim() ? (
+                    <span class="product-ribbon">{product.data.badge.trim()}</span>
                   ) : null}
                   {(product.data.price || product.data.version) && (
                     <div class="product-card-cover-tags">

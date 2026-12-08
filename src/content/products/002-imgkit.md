@@ -2,7 +2,7 @@
 title: "imgkit"
 description: "即时图像处理 · 不存储 · 处理完即丢。FastAPI + Vue3 单进程：Favicon / 压缩 / 缩放 / 码生成与扫描。"
 cover: /images/covers/imgkit.png
-badge: "免费"
+badge: ""
 tags:
   - 图像
   - FastAPI

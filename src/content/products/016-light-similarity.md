@@ -2,7 +2,7 @@
 title: "light-similarity"
 description: "基于 go-zero 的代码相似度检测：结构 token · GST+KR · 大批量剪枝 · HTTP/gRPC/CLI。"
 cover: /images/covers/light-similarity.png
-badge: "免费"
+badge: ""
 tags:
   - 相似度
   - GST

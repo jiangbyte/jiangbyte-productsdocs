@@ -2,7 +2,7 @@
 title: "light-lke"
 description: "LKE：大模型知识管理专家系统，基于 light-gozero 全栈脚手架。"
 cover: /images/covers/light-lke.png
-badge: "免费"
+badge: ""
 tags:
   - 知识库
   - LLM

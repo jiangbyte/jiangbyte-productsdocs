@@ -2,7 +2,7 @@
 title: "light-gozero"
 description: "基于 go-zero 的国密友好全栈脚手架：组织权限、登录审计、门户端与可扩展业务服务。"
 cover: /images/covers/light-gozero.png
-badge: "免费"
+badge: ""
 tags:
   - go-zero
   - 国密

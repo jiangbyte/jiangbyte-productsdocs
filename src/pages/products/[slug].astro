@@ -48,6 +48,7 @@ type InfoRow = {
 };
 
 const cardTags = tags.slice(0, 3);
+const displayBadge = badge?.trim();
 
 const infoRows: InfoRow[] = [
   group ? { label: '分组', value: group } : null,
@@ -80,7 +81,7 @@ const hasToc = headings.some((item) => item.depth >= 2 && item.depth <= 3);
           <div class="product-info-card">
             <div class="product-info-cover">
               <img src={cover} alt="" width="720" height="405" decoding="async" />
-              {badge ? <span class="product-ribbon">{badge}</span> : null}
+              {displayBadge ? <span class="product-ribbon">{displayBadge}</span> : null}
               {(price || version) && (
                 <div class="product-card-cover-tags">
                   {price ? <span class="product-card-tag is-price">{price}</span> : null}

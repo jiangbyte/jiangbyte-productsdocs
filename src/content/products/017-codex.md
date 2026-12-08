@@ -1,0 +1,93 @@
+---
+title: ".codex"
+description: "项目级 Codex 规则配置仓：config.toml 自动注入指令，按 core / backend / frontend / security 分域维护，子模块即装即用。"
+cover: /images/covers/codex.png
+badge: ""
+tags:
+  - Codex
+  - Rules
+  - 子模块
+group: "AI工具"
+groupOrder: 0
+order: 12
+status: "开源"
+audience: "开发者"
+price: "免费"
+pricing: "开源免费"
+meta:
+  - label: Owner
+    value: jiangbyte
+    href: https://github.com/jiangbyte
+    external: true
+  - label: 仓库
+    value: .codex
+    href: https://github.com/jiangbyte/.codex
+    external: true
+actions:
+  - label: GitHub
+    href: https://github.com/jiangbyte/.codex
+    variant: primary
+    external: true
+---
+
+## 简介
+
+项目级 **Codex 规则配置仓库**。仓库根目录对应业务项目里的 `.codex/`，通过 `config.toml` 中的 `developer_instructions` 自动引导 Codex 读取通用工程规则，无需在项目根目录额外创建 `AGENTS.md`。
+
+规则按领域拆分维护，安装后不会写死机器路径、仓库名或具体业务项目。
+
+## 工程结构
+
+```text
+.codex/
+├── config.toml
+└── rules/
+    ├── instructions.md
+    ├── core/          # 注释与改动纪律
+    ├── backend/       # API、数据库、异常与写安全
+    ├── frontend/      # TypeScript、Vue、React
+    └── security/      # 并发、竞态、鉴权与 Web 安全
+```
+
+## 规则加载
+
+| 范围 | 加载方式 | 内容 |
+| --- | --- | --- |
+| 总览 | 始终 | 规则分区与选用原则 |
+| core | 始终 | 中文注释、改动范围与辅助函数落点 |
+| backend | 始终 | API、数据库、防御式编程、异常日志、写安全 |
+| frontend | 始终 | TypeScript、Vue、React |
+| security | 按任务 | 越权、并发、竞态、渗透与常见 Web 风险 |
+
+首次打开受保护的项目时，Codex 仍会按正常安全流程请求信任仓库。
+
+## 作为 Git 子模块使用
+
+在业务仓库根目录执行：
+
+```bash
+git submodule add git@github.com:jiangbyte/.codex.git .codex
+```
+
+HTTPS：
+
+```bash
+git submodule add https://github.com/jiangbyte/.codex.git .codex
+```
+
+已有项目拉取：
+
+```bash
+git submodule update --init --recursive .codex
+```
+
+跟随规则升级：
+
+```bash
+git submodule update --remote --merge .codex
+```
+
+## 链接
+
+- 仓库：<https://github.com/jiangbyte/.codex>
+- 同系列：[.cursor](https://github.com/jiangbyte/.cursor) · [.claude](https://github.com/jiangbyte/.claude)
